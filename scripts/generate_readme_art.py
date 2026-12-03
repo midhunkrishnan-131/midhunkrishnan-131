@@ -74,7 +74,7 @@ def banner(c: dict[str, str]) -> str:
         "Backend and AI apps. BCA at Yenepoya University, 2028. "
         "Thiruvananthapuram, Kerala. Open to Python and GenAI internships."
     )
-    w, h = 780, 232
+    w, h = 780, 248
     prompt_size = 15
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -114,9 +114,9 @@ def banner(c: dict[str, str]) -> str:
         "backend + AI apps</text></g>",
         f'<path d="M28 180 H520" stroke="{c["rule"]}" stroke-width="1"/>',
         f'<g opacity="1">{fade("0.78s")}'
-        f'<text x="28" y="204" fill="{c["text"]}" font-family="{FONT}" font-size="13">'
+        f'<text x="28" y="206" fill="{c["text"]}" font-family="{FONT}" font-size="13">'
         "BCA · Yenepoya University · 2028</text>"
-        f'<text x="28" y="224" fill="{c["muted"]}" font-family="{FONT}" font-size="13">'
+        f'<text x="28" y="228" fill="{c["muted"]}" font-family="{FONT}" font-size="13">'
         "Thiruvananthapuram, Kerala</text></g>",
         # Agent core.
         '<g opacity="1">' + fade("0.4s") +
@@ -138,8 +138,8 @@ def banner(c: dict[str, str]) -> str:
         f'font-family="{FONT}" font-size="18" font-weight="700">MK</text>'
         f'<text x="658" y="144" text-anchor="middle" fill="{c["amber"]}" '
         f'font-family="{FONT}" font-size="11">OPEN</text>'
-        f'<text x="658" y="208" text-anchor="middle" fill="{c["amber"]}" '
-        f'font-family="{FONT}" font-size="11">internships</text>'
+        f'<text x="658" y="228" text-anchor="middle" fill="{c["amber"]}" '
+        f'font-family="{FONT}" font-size="12">internships</text>'
         "</g>",
         "</svg>",
         "",
@@ -159,7 +159,7 @@ def journey(c: dict[str, str]) -> str:
         ("02", "Self-taught Python", "Backends, APIs, and LLM clients."),
         ("03", "Generative AI", "BCA at Yenepoya University, 2028."),
     ]
-    w, h = 440, 292
+    w, h = 440, 320
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
@@ -176,18 +176,18 @@ def journey(c: dict[str, str]) -> str:
         "journey.log</text>",
         f'<path d="M14 34 H{w - 14}" stroke="{c["rule"]}" stroke-width="1"/>',
         # Rail behind the three nodes.
-        f'<path d="M32 58 V214" stroke="{c["rule"]}" stroke-width="2" stroke-linecap="round"/>',
+        f'<path d="M32 64 V236" stroke="{c["rule"]}" stroke-width="2" stroke-linecap="round"/>',
     ]
-    y0 = 62
-    gap = 58
+    y0 = 72
+    gap = 68
     for i, (index, label, detail) in enumerate(steps):
         y = y0 + i * gap
         parts.append(
             f'<g opacity="1">{fade(f"{0.15 + i * 0.18:.2f}s")}'
             f'<circle cx="32" cy="{y}" r="6" fill="{c["bg"]}" stroke="{c["green"]}" stroke-width="2"/>'
-            f'<text x="52" y="{y - 6}" fill="{c["amber"]}" font-family="{FONT}" '
+            f'<text x="52" y="{y - 8}" fill="{c["amber"]}" font-family="{FONT}" '
             f'font-size="12">{index}</text>'
-            f'<text x="84" y="{y - 6}" fill="{c["text"]}" font-family="{FONT}" '
+            f'<text x="84" y="{y - 8}" fill="{c["text"]}" font-family="{FONT}" '
             f'font-size="16" font-weight="700">{esc(label)}</text>'
             f'<text x="52" y="{y + 16}" fill="{c["muted"]}" font-family="{FONT}" '
             f'font-size="13">{esc(detail)}</text>'
@@ -195,7 +195,7 @@ def journey(c: dict[str, str]) -> str:
         )
     parts.append(
         f'<g opacity="1">{fade("0.75s")}'
-        f'<text x="32" y="268" fill="{c["amber"]}" font-family="{FONT}" font-size="13">'
+        f'<text x="32" y="292" fill="{c["amber"]}" font-family="{FONT}" font-size="13">'
         "open to Python &amp; GenAI internships</text></g>"
     )
     parts.append("</svg>")

@@ -9,8 +9,9 @@
   Typing: readme-typing-svg.demolab.com.
   Trophies: ryo-ma/github-profile-trophy. The canonical vercel.app host
   returns 402, so this uses the volunteer mirror listed in that repo
-  (github-profile-trophy-unserori). rank=S,A,B,C hides empty "Unknown"
-  slots; it does not invent ranks.
+  (github-profile-trophy-unserori). The rank filter hides empty "Unknown"
+  slots; it does not invent ranks. Commas in image URLs are written as %2C
+  so srcset does not split them.
   Snake: .github/workflows/snake.yml writes both SVGs to the output branch.
 -->
 
@@ -28,11 +29,7 @@
 
 <br/>
 
-<a href="https://www.linkedin.com/in/midhun-krishnan-342084436/"><img src="https://img.shields.io/badge/LinkedIn-070b10?style=flat-square&logo=linkedin&logoColor=e3b341&labelColor=070b10" alt="LinkedIn" /></a>
-<a href="https://github.com/midhunkrishnan-131"><img src="https://img.shields.io/badge/GitHub-070b10?style=flat-square&logo=github&logoColor=3fb950&labelColor=070b10" alt="GitHub" /></a>
-<a href="https://midhunkrishnan-131.github.io/github-portfolio/"><img src="https://img.shields.io/badge/Portfolio-070b10?style=flat-square&logo=github&logoColor=3fb950&labelColor=070b10" alt="Portfolio" /></a>
-<a href="mailto:midhunmaddy84@gmail.com"><img src="https://img.shields.io/badge/Email-070b10?style=flat-square&logo=gmail&logoColor=3fb950&labelColor=070b10" alt="Email" /></a>
-<img src="https://img.shields.io/badge/Open%20to-Python%20%26%20GenAI%20internships-e3b341?style=flat-square&labelColor=070b10" alt="Open to Python and GenAI internships" />
+<a href="https://www.linkedin.com/in/midhun-krishnan-342084436/"><img src="https://img.shields.io/badge/LinkedIn-070b10?style=flat-square&logo=linkedin&logoColor=e3b341&labelColor=070b10" alt="LinkedIn" /></a> <a href="https://github.com/midhunkrishnan-131"><img src="https://img.shields.io/badge/GitHub-070b10?style=flat-square&logo=github&logoColor=3fb950&labelColor=070b10" alt="GitHub" /></a> <a href="https://midhunkrishnan-131.github.io/github-portfolio/"><img src="https://img.shields.io/badge/Portfolio-070b10?style=flat-square&logo=github&logoColor=3fb950&labelColor=070b10" alt="Portfolio" /></a> <a href="mailto:midhunmaddy84@gmail.com"><img src="https://img.shields.io/badge/Email-070b10?style=flat-square&logo=gmail&logoColor=3fb950&labelColor=070b10" alt="Email" /></a> <img src="https://img.shields.io/badge/Open%20to-Python%20%26%20GenAI%20internships-e3b341?style=flat-square&labelColor=070b10" alt="Open to Python and GenAI internships" />
 
 </div>
 
@@ -71,17 +68,17 @@ Working stack in the projects below: Python, FastAPI, React, TypeScript, and LLM
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=midhunkrishnan-131&layout=compact&hide_border=true&bg_color=070b10&border_color=1f6f43&title_color=3fb950&text_color=c9d1d9&langs_count=6&hide=batchfile" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=midhunkrishnan-131&layout=compact&hide_border=true&bg_color=f4f7f4&border_color=1f6f43&title_color=146c36&text_color=1c2b24&langs_count=6&hide=batchfile" />
-  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=midhunkrishnan-131&layout=compact&hide_border=true&bg_color=070b10&border_color=1f6f43&title_color=3fb950&text_color=c9d1d9&langs_count=6&hide=batchfile" width="480" alt="Top languages for midhunkrishnan-131" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=midhunkrishnan-131&layout=compact&hide_border=true&bg_color=070b10&border_color=1f6f43&title_color=3fb950&text_color=c9d1d9&langs_count=6&hide=batchfile&card_width=460" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=midhunkrishnan-131&layout=compact&hide_border=true&bg_color=f4f7f4&border_color=1f6f43&title_color=146c36&text_color=1c2b24&langs_count=6&hide=batchfile&card_width=460" />
+  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=midhunkrishnan-131&layout=compact&hide_border=true&bg_color=070b10&border_color=1f6f43&title_color=3fb950&text_color=c9d1d9&langs_count=6&hide=batchfile&card_width=460" width="480" alt="Top languages for midhunkrishnan-131" />
 </picture>
 
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-unserori.vercel.app/?username=midhunkrishnan-131&theme=matrix&column=5&no-frame=true&margin-w=8&margin-h=8&rank=S,A,B,C" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-trophy-unserori.vercel.app/?username=midhunkrishnan-131&theme=flat&column=5&no-frame=true&no-bg=true&margin-w=8&margin-h=8&rank=S,A,B,C" />
-  <img src="https://github-profile-trophy-unserori.vercel.app/?username=midhunkrishnan-131&theme=matrix&column=5&no-frame=true&margin-w=8&margin-h=8&rank=S,A,B,C" width="100%" alt="GitHub trophies for midhunkrishnan-131: pull requests, repositories, commits, issues, and reviews" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-unserori.vercel.app/?username=midhunkrishnan-131&theme=matrix&column=5&no-frame=true&margin-w=8&margin-h=8&rank=S%2CA%2CB%2CC" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-trophy-unserori.vercel.app/?username=midhunkrishnan-131&theme=flat&column=5&no-frame=true&no-bg=true&margin-w=8&margin-h=8&rank=S%2CA%2CB%2CC" />
+  <img src="https://github-profile-trophy-unserori.vercel.app/?username=midhunkrishnan-131&theme=matrix&column=5&no-frame=true&margin-w=8&margin-h=8&rank=S%2CA%2CB%2CC" width="100%" alt="GitHub trophies for midhunkrishnan-131: pull requests, repositories, commits, issues, and reviews" />
 </picture>
 
 </div>
@@ -131,7 +128,7 @@ Privacy-first AI search, now in the lumo-search org. FastAPI, Qdrant, and Postgr
 <td width="50%" valign="top">
 <strong><a href="https://github.com/midhunkrishnan-131/CodeDoctor--AI">CodeDoctor AI</a></strong>
 <br/><br/>
-In-browser Python workspace. Monaco editor, a local Python runner, and Groq or Gemini diagnosis in full-fix or hint mode. <a href="https://midhunkrishnan-131.github.io/CodeDoctor--AI/">Live demo</a>.
+In-browser Python workspace. Monaco editor, a local Python runner, and Groq or Gemini diagnosis in full-fix or Logic Suggestion mode. <a href="https://midhunkrishnan-131.github.io/CodeDoctor--AI/">Live demo</a>.
 <br/><br/>
 <code>React</code> <code>TypeScript</code> <code>Python</code> <code>Groq</code> <code>Gemini</code>
 </td>
@@ -168,9 +165,9 @@ The pages site is [midhunkrishnan-131.github.io/github-portfolio](https://midhun
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,fastapi,react,ts,postgresql,sqlite,docker,git,linux,bash&theme=dark&perline=10" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,fastapi,react,ts,postgresql,sqlite,docker,git,linux,bash&theme=light&perline=10" />
-  <img src="https://skillicons.dev/icons?i=python,fastapi,react,ts,postgresql,sqlite,docker,git,linux,bash&theme=dark&perline=10" alt="Python, FastAPI, React, TypeScript, PostgreSQL, SQLite, Docker, Git, Linux, Bash" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Cfastapi%2Creact%2Cts%2Cpostgresql%2Csqlite%2Cdocker%2Cgit%2Clinux%2Cbash&theme=dark&perline=10" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python%2Cfastapi%2Creact%2Cts%2Cpostgresql%2Csqlite%2Cdocker%2Cgit%2Clinux%2Cbash&theme=light&perline=10" />
+  <img src="https://skillicons.dev/icons?i=python%2Cfastapi%2Creact%2Cts%2Cpostgresql%2Csqlite%2Cdocker%2Cgit%2Clinux%2Cbash&theme=dark&perline=10" width="540" alt="Python, FastAPI, React, TypeScript, PostgreSQL, SQLite, Docker, Git, Linux, Bash" />
 </picture>
 
 <br/>
