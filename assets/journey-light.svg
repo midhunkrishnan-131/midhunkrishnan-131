@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="292" viewBox="0 0 440 292" role="img" aria-labelledby="title desc">
+<title id="title">Journey of Midhun Krishnan</title>
+<desc id="desc">From IT support at ICICI Prudential, to self-taught Python, to Generative AI. BCA at Yenepoya University, expected 2028. Open to Python and GenAI internships.</desc>
+<rect width="440" height="292" rx="16" fill="#f3f7f4"/>
+<rect x="1.25" y="1.25" width="437.5" height="289.5" rx="15" fill="none" stroke="#1f6f43" stroke-width="1.5"/>
+<circle cx="18" cy="18" r="3.5" fill="#1f8f4e"/>
+<circle cx="30" cy="18" r="3.5" fill="#146c36"/>
+<circle cx="42" cy="18" r="3.5" fill="#9be9a8"/>
+<text x="54" y="22" fill="#146c36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">journey.log</text>
+<path d="M14 34 H426" stroke="#c5ddcc" stroke-width="1"/>
+<path d="M32 58 V214" stroke="#c5ddcc" stroke-width="2" stroke-linecap="round"/>
+<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.15s" dur="0.35s" fill="freeze"/><circle cx="32" cy="62" r="6" fill="#f3f7f4" stroke="#146c36" stroke-width="2"/><text x="52" y="56" fill="#8a5a00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">01</text><text x="84" y="56" fill="#1c2b24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="16" font-weight="700">IT support</text><text x="52" y="78" fill="#4d6258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">ICICI Prudential. Non-IT background.</text></g>
+<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.33s" dur="0.35s" fill="freeze"/><circle cx="32" cy="120" r="6" fill="#f3f7f4" stroke="#146c36" stroke-width="2"/><text x="52" y="114" fill="#8a5a00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">02</text><text x="84" y="114" fill="#1c2b24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="16" font-weight="700">Self-taught Python</text><text x="52" y="136" fill="#4d6258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">Backends, APIs, and LLM clients.</text></g>
+<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.51s" dur="0.35s" fill="freeze"/><circle cx="32" cy="178" r="6" fill="#f3f7f4" stroke="#146c36" stroke-width="2"/><text x="52" y="172" fill="#8a5a00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">03</text><text x="84" y="172" fill="#1c2b24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="16" font-weight="700">Generative AI</text><text x="52" y="194" fill="#4d6258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">BCA at Yenepoya University, 2028.</text></g>
+<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.75s" dur="0.35s" fill="freeze"/><text x="32" y="268" fill="#8a5a00" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">open to Python &amp; GenAI internships</text></g>
+</svg>
