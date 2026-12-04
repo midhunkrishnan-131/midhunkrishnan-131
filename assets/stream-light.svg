@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="22" viewBox="0 0 760 22" role="img">
+<title>Section divider</title>
+<style>
+.static { display: none; }
+.boot { animation-name: pop; animation-duration: 0.4s; animation-timing-function: linear; animation-fill-mode: forwards; animation-delay: var(--d, 0s); }
+.wipe { animation: wipe 0.55s linear forwards; animation-delay: var(--d, 0s); }
+.scan { animation: scan 3.6s linear infinite; }
+.spin { transform-box: view-box; transform-origin: 724px 132px; animation: spin 16s linear infinite; }
+.spinrev { transform-box: view-box; transform-origin: 724px 132px; animation: spin 9s linear infinite reverse; }
+.blink { animation: blink 1.05s steps(2, end) infinite; }
+.glitch { animation: glitch 5.2s linear infinite; }
+.node { animation: pulse 2.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.corepulse { animation: pulse 2s ease-in-out infinite; }
+.flow { animation: flow 2.4s linear infinite; }
+.packet { animation: packet 2.4s linear infinite; }
+.cycle { animation: cycle 6.6s linear infinite; animation-delay: var(--d, 0s); }
+@keyframes pop { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes wipe { from { width: var(--w); } to { width: 0px; } }
+@keyframes scan { 0% { transform: translateY(0); } 50% { transform: translateY(210px); } 100% { transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes glitch { 0%, 42% { opacity: 0; } 45% { opacity: 0.8; } 48% { opacity: 0; } 52% { opacity: 0.45; } 56%, 100% { opacity: 0; } }
+@keyframes pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.95; } }
+@keyframes flow { to { stroke-dashoffset: -760; } }
+@keyframes packet { to { transform: translateX(760px); } }
+@keyframes cycle { 0% { opacity: 0; } 4% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .anim { animation: none !important; display: none !important; }
+  .boot { animation: none !important; opacity: 1 !important; }
+  .static { display: inline !important; }
+}
+</style>
+<line x1="0" y1="11" x2="760" y2="11" stroke="#c5ddcc" stroke-width="2" stroke-dasharray="2 7"/>
+<line class="anim flow" x1="0" y1="11" x2="760" y2="11" stroke="#146c36" stroke-width="2" stroke-dasharray="36 724" stroke-linecap="round"/>
+<circle class="anim packet" cx="0" cy="11" r="3" fill="#8a5a00"/>
+</svg>
