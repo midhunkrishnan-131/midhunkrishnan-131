@@ -408,8 +408,7 @@ def svg(theme: dict[str, object], data: Metrics) -> str:
         f'<rect width="900" height="640" rx="22" fill="{theme["bg"]}"/>',
         f'<rect x="14" y="14" width="872" height="612" rx="18" fill="{theme["panel"]}" stroke="{theme["line"]}"/>',
         f'<line class="sweep" x1="36" y1="48" x2="864" y2="48" stroke="{theme["violet"]}" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>',
-        text(36, 38, "LUMEN FIELD", 11, theme["violet"], 600, 1.6),
-        text(760, 38, data.updated + " IST", 11, theme["dim"], 500, 0, "end"),
+        text(864, 36, data.updated + " IST", 11, theme["dim"], 500, 0, "end"),
     ]
 
     chips = [

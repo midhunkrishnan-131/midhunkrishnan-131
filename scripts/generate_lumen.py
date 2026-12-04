@@ -61,9 +61,11 @@ MOTION = """<style>
 @keyframes packet { to { transform: translateX(640px); } }
 @keyframes cycle { 0% { opacity: 0; } 6% { opacity: 1; } 30% { opacity: 1; } 36%,100% { opacity: 0; } }
 .static { display: none; }
+.spin { transform-box: view-box; transform-origin: 812px 168px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .anim { animation: none !important; }
-  .cycle { display: none !important; }
+  .anim, .spin { animation: none !important; }
+  .cycle, .particle { display: none !important; }
   .static { display: inline !important; }
 }
 </style>"""
@@ -78,47 +80,93 @@ def esc(text: str) -> str:
 
 
 def hero(c: dict[str, str]) -> str:
-    w, h = 960, 320
+    """Constellation around the name, with particles drifting into an LLM core."""
+    w, h = 960, 380
+    nodes = [
+        (72, 58), (168, 34), (270, 72), (372, 40), (478, 78), (584, 46), (688, 84),
+        (96, 132), (214, 118), (360, 136), (508, 122), (690, 128),
+        (64, 292), (176, 332), (308, 300), (448, 340), (590, 308), (724, 286),
+        (760, 64), (868, 96),
+    ]
+    edges = [
+        (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6),
+        (7, 8), (8, 9), (9, 10), (10, 11),
+        (12, 13), (13, 14), (14, 15), (15, 16), (16, 17),
+        (0, 7), (2, 8), (4, 10), (6, 11), (6, 18), (18, 19),
+        (11, 19), (17, 19), (5, 10),
+    ]
+    core = (812, 168)
+    strokes = [c["violet"], c["rose"], c["ice"], c["gold"]]
+    lines = []
+    for index, (a, b) in enumerate(edges):
+        x1, y1 = nodes[a]
+        x2, y2 = nodes[b]
+        stroke = strokes[index % len(strokes)]
+        lines.append(
+            f'<line class="anim flow" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+            f'stroke="{stroke}" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/>'
+        )
+    for index, (x, y) in enumerate(nodes):
+        fill = strokes[index % len(strokes)]
+        radius = 3.4 if index % 3 else 4.6
+        lines.append(
+            f'<circle class="anim pulse" style="animation-delay:{index * 0.12:.2f}s" '
+            f'cx="{x}" cy="{y}" r="{radius}" fill="{fill}"/>'
+        )
+    # A few long feeds into the core, drawn over the field.
+    feeds = [
+        ("M72,58 C260,20 560,40 812,168", "5.6s", c["gold"]),
+        ("M64,292 C280,360 620,300 812,168", "6.4s", c["ice"]),
+        ("M478,78 C640,90 740,70 812,168", "4.4s", c["rose"]),
+    ]
+    particles = []
+    for path, dur, fill in feeds:
+        particles.append(
+            f'<g class="particle"><circle r="4" fill="{fill}">'
+            f'<animateMotion dur="{dur}" repeatCount="indefinite" path="{path}"/>'
+            f'</circle></g>'
+        )
+    roles = [
+        ("Python &amp; Generative AI", "0s"),
+        ("backend and AI apps", "-2.8s"),
+        ("open to internships", "-5.6s"),
+    ]
+    role_lines = "".join(
+        f'<text class="cycle" style="--d:{delay}" x="56" y="250" fill="{c["violet"]}" '
+        f'font-family="{FONT}" font-size="22" font-weight="600" opacity="0">{label}</text>'
+        for label, delay in roles
+    )
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">
 <title id="title">Midhun Krishnan</title>
-<desc id="desc">Midhun Krishnan, Python and Generative AI developer. Backend and AI apps. Thiruvananthapuram, Kerala.</desc>
+<desc id="desc">Midhun Krishnan. Python and Generative AI developer. Backend and AI apps. Open to internships. Particles drift through a constellation into a language-model core.</desc>
 <defs>
-  <radialGradient id="g1" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="{c["glow_a"]}" stop-opacity="0.95"/>
-    <stop offset="55%" stop-color="{c["glow_b"]}" stop-opacity="0.28"/>
+  <radialGradient id="coreglow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="{c["violet"]}" stop-opacity="0.9"/>
+    <stop offset="45%" stop-color="{c["glow_b"]}" stop-opacity="0.28"/>
     <stop offset="100%" stop-color="{c["glow_b"]}" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="g2" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="{c["glow_c"]}" stop-opacity="0.8"/>
-    <stop offset="60%" stop-color="{c["glow_b"]}" stop-opacity="0.2"/>
-    <stop offset="100%" stop-color="{c["glow_b"]}" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="g3" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="{c["gold"]}" stop-opacity="0.7"/>
-    <stop offset="70%" stop-color="{c["rose"]}" stop-opacity="0.12"/>
-    <stop offset="100%" stop-color="{c["rose"]}" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="{c["ice"]}"/>
-    <stop offset="50%" stop-color="{c["violet"]}"/>
-    <stop offset="100%" stop-color="{c["rose"]}"/>
-  </linearGradient>
   <clipPath id="card"><rect width="{w}" height="{h}" rx="28"/></clipPath>
 </defs>
 {MOTION}
 <g clip-path="url(#card)">
   <rect width="{w}" height="{h}" fill="{c["bg"]}"/>
-  <circle class="anim drift" cx="180" cy="70" r="170" fill="url(#g1)"/>
-  <circle class="anim drift2" cx="760" cy="40" r="200" fill="url(#g2)"/>
-  <circle class="anim drift3" cx="520" cy="250" r="150" fill="url(#g3)"/>
-  <path class="anim flow" d="M-20,268 C140,242 260,298 420,268 C580,238 700,300 980,262" fill="none" stroke="url(#wave)" stroke-width="3" stroke-dasharray="14 18" opacity="0.9"/>
-  <path d="M-20,286 C160,262 300,308 460,286 C620,264 740,308 980,280" fill="none" stroke="{c["text"]}" stroke-width="1" opacity="0.25"/>
+  {''.join(lines)}
+  <circle class="anim pulse" cx="{core[0]}" cy="{core[1]}" r="86" fill="url(#coreglow)"/>
+  <circle cx="{core[0]}" cy="{core[1]}" r="54" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
+  <circle cx="{core[0]}" cy="{core[1]}" r="36" fill="{c["panel"]}" stroke="{c["violet"]}" stroke-width="2"/>
+  <circle cx="{core[0]}" cy="{core[1]}" r="12" fill="{c["violet"]}"/>
+  <g class="spin">
+    <circle cx="{core[0]}" cy="78" r="5" fill="{c["gold"]}"/>
+    <circle cx="902" cy="{core[1]}" r="4" fill="{c["ice"]}"/>
+    <circle cx="{core[0]}" cy="258" r="4" fill="{c["rose"]}"/>
+    <circle cx="722" cy="{core[1]}" r="3.5" fill="{c["text"]}"/>
+  </g>
+  {''.join(particles)}
 </g>
-<text x="56" y="118" fill="{c["text"]}" font-family="{FONT}" font-size="54" font-weight="700">Midhun Krishnan</text>
-<text x="56" y="158" fill="{c["violet"]}" font-family="{FONT}" font-size="22">Python &amp; Generative AI</text>
-<text x="56" y="190" fill="{c["muted"]}" font-family="{FONT}" font-size="16">Backend and AI apps · Thiruvananthapuram</text>
-<text x="56" y="222" fill="{c["gold"]}" font-family="{FONT}" font-size="15">Open to Python and GenAI internships</text>
+<text x="56" y="196" fill="{c["text"]}" font-family="{FONT}" font-size="52" font-weight="700">Midhun Krishnan</text>
+{role_lines}
+<text class="static" x="56" y="250" fill="{c["violet"]}" font-family="{FONT}" font-size="22" font-weight="600">Python &amp; Generative AI · open to internships</text>
 </svg>
 '''
 
@@ -167,62 +215,39 @@ def journey(c: dict[str, str]) -> str:
     steps = [
         ("01", "IT support", "ICICI Prudential. A non-IT start."),
         ("02", "Self-taught Python", "Backends, APIs, and LLM clients."),
-        ("03", "Generative AI", "BCA at Yenepoya University, 2028."),
+        ("03", "Generative AI", "BCA, Yenepoya University, 2028."),
+        ("04", "BlackBox Learning", "An AI academy in Kerala."),
     ]
     body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" role="img" aria-labelledby="title desc">',
         '<title id="title">Journey</title>',
-        '<desc id="desc">From IT support at ICICI Prudential, to self-taught Python, to Generative AI. BCA at Yenepoya University, 2028. Open to internships.</desc>',
+        '<desc id="desc">From IT support at ICICI Prudential, to self-taught Python, to Generative AI while studying for a BCA at Yenepoya University, 2028. Training at BlackBox Learning, an AI academy in Kerala.</desc>',
         MOTION,
-        f'<rect width="720" height="250" rx="24" fill="{c["bg"]}"/>',
-        f'<path d="M48,48 V200" stroke="{c["line"]}" stroke-width="2"/>',
+        f'<rect width="720" height="290" rx="24" fill="{c["bg"]}"/>',
+        f'<path d="M48,40 V248" stroke="{c["line"]}" stroke-width="2"/>',
     ]
     for i, (num, title, detail) in enumerate(steps):
-        y = 56 + i * 62
+        y = 48 + i * 58
         body.append(
-            f'<circle class="anim pulse" style="animation-delay:{i * 0.4:.1f}s" cx="48" cy="{y}" r="7" fill="{c["bg"]}" stroke="{c["violet"]}" stroke-width="3"/>'
-            f'<text x="76" y="{y - 8}" fill="{c["rose"]}" font-family="{FONT}" font-size="12">{num}</text>'
-            f'<text x="108" y="{y - 8}" fill="{c["text"]}" font-family="{FONT}" font-size="18" font-weight="700">{esc(title)}</text>'
+            f'<circle class="anim pulse" style="animation-delay:{i * 0.35:.2f}s" cx="48" cy="{y}" r="7" fill="{c["bg"]}" stroke="{c["violet"]}" stroke-width="3"/>'
+            f'<text x="76" y="{y - 6}" fill="{c["rose"]}" font-family="{FONT}" font-size="12">{num}</text>'
+            f'<text x="108" y="{y - 6}" fill="{c["text"]}" font-family="{FONT}" font-size="18" font-weight="700">{esc(title)}</text>'
             f'<text x="76" y="{y + 16}" fill="{c["muted"]}" font-family="{FONT}" font-size="14">{esc(detail)}</text>'
         )
-    body.append(
-        f'<text x="48" y="230" fill="{c["gold"]}" font-family="{FONT}" font-size="14">Open to Python and GenAI internships</text>'
-        "</svg>"
-    )
+    body.append("</svg>")
     return "\n".join(body)
 
 
-def rule(c: dict[str, str]) -> str:
+def header(c: dict[str, str], title: str) -> str:
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="18" viewBox="0 0 720 18" role="presentation">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="52" viewBox="0 0 880 52" role="img" aria-labelledby="title">
+<title id="title">{esc(title)}</title>
 {MOTION}
-<line x1="0" y1="9" x2="720" y2="9" stroke="{c["line"]}" stroke-width="2"/>
-<line class="anim flow" x1="0" y1="9" x2="720" y2="9" stroke="{c["violet"]}" stroke-width="2" stroke-dasharray="48 672" stroke-linecap="round"/>
-<circle class="anim packet" cx="0" cy="9" r="3.5" fill="{c["gold"]}"/>
-</svg>
-'''
-
-
-def now(c: dict[str, str]) -> str:
-    names = ["CodeDoctor AI", "DevAssist", "MYX AI"]
-    lines = []
-    for i, name in enumerate(names):
-        lines.append(
-            f'<text class="cycle" style="--d:-{i * 2.5:.1f}s" x="196" y="46" fill="{c["text"]}" '
-            f'font-family="{FONT}" font-size="22" font-weight="700" opacity="0">{esc(name)}</text>'
-        )
-    return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="78" viewBox="0 0 640 78" role="img" aria-labelledby="title desc">
-<title id="title">Now building</title>
-<desc id="desc">Cycles CodeDoctor AI, DevAssist, and MYX AI.</desc>
-{MOTION}
-<rect width="640" height="78" rx="20" fill="{c["bg"]}"/>
-<rect x="1" y="1" width="638" height="76" rx="19" fill="none" stroke="{c["line"]}" stroke-width="1.5"/>
-<text x="28" y="46" fill="{c["violet"]}" font-family="{FONT}" font-size="16">Now</text>
-<text x="84" y="46" fill="{c["muted"]}" font-family="{FONT}" font-size="16">building</text>
-{''.join(lines)}
-<text class="static" x="196" y="46" fill="{c["text"]}" font-family="{FONT}" font-size="16" font-weight="700">CodeDoctor AI · DevAssist · MYX AI</text>
+<text x="2" y="26" fill="{c["text"]}" font-family="{FONT}" font-size="22" font-weight="700">{esc(title)}</text>
+<line x1="2" y1="40" x2="878" y2="40" stroke="{c["line"]}" stroke-width="2"/>
+<line class="anim flow" x1="2" y1="40" x2="878" y2="40" stroke="{c["violet"]}" stroke-width="2.5" stroke-dasharray="72 806" stroke-linecap="round"/>
+<circle class="anim pulse" cx="8" cy="40" r="4" fill="{c["gold"]}"/>
 </svg>
 '''
 
@@ -305,11 +330,16 @@ def main() -> None:
         "pipeline-light.svg": pipeline(LIGHT),
         "journey-dark.svg": journey(DARK),
         "journey-light.svg": journey(LIGHT),
-        "rule-dark.svg": rule(DARK),
-        "rule-light.svg": rule(LIGHT),
-        "now-dark.svg": now(DARK),
-        "now-light.svg": now(LIGHT),
     }
+    for slug, title in (
+        ("work", "What I build"),
+        ("pipeline", "Pipeline"),
+        ("stack", "Stack"),
+        ("journey", "Journey"),
+        ("contact", "Contact"),
+    ):
+        files[f"head-{slug}-dark.svg"] = header(DARK, title)
+        files[f"head-{slug}-light.svg"] = header(LIGHT, title)
     for slug, title, a, b, d, tags in PROJECTS:
         files[f"card-{slug}-dark.svg"] = card(DARK, title, a, b, d, tags)
         files[f"card-{slug}-light.svg"] = card(LIGHT, title, a, b, d, tags)

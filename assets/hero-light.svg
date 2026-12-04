@@ -1,29 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
 <title id="title">Midhun Krishnan</title>
-<desc id="desc">Midhun Krishnan, Python and Generative AI developer. Backend and AI apps. Thiruvananthapuram, Kerala.</desc>
+<desc id="desc">Midhun Krishnan. Python and Generative AI developer. Backend and AI apps. Open to internships. Particles drift through a constellation into a language-model core.</desc>
 <defs>
-  <radialGradient id="g1" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#fb7185" stop-opacity="0.95"/>
-    <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.28"/>
+  <radialGradient id="coreglow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.9"/>
+    <stop offset="45%" stop-color="#a78bfa" stop-opacity="0.28"/>
     <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="g2" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.8"/>
-    <stop offset="60%" stop-color="#a78bfa" stop-opacity="0.2"/>
-    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="g3" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#b45309" stop-opacity="0.7"/>
-    <stop offset="70%" stop-color="#be123c" stop-opacity="0.12"/>
-    <stop offset="100%" stop-color="#be123c" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#0369a1"/>
-    <stop offset="50%" stop-color="#6d28d9"/>
-    <stop offset="100%" stop-color="#be123c"/>
-  </linearGradient>
-  <clipPath id="card"><rect width="960" height="320" rx="28"/></clipPath>
+  <clipPath id="card"><rect width="960" height="380" rx="28"/></clipPath>
 </defs>
 <style>
 .drift { animation: drift 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -41,22 +26,30 @@
 @keyframes packet { to { transform: translateX(640px); } }
 @keyframes cycle { 0% { opacity: 0; } 6% { opacity: 1; } 30% { opacity: 1; } 36%,100% { opacity: 0; } }
 .static { display: none; }
+.spin { transform-box: view-box; transform-origin: 812px 168px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .anim { animation: none !important; }
-  .cycle { display: none !important; }
+  .anim, .spin { animation: none !important; }
+  .cycle, .particle { display: none !important; }
   .static { display: inline !important; }
 }
 </style>
 <g clip-path="url(#card)">
-  <rect width="960" height="320" fill="#f7f4ff"/>
-  <circle class="anim drift" cx="180" cy="70" r="170" fill="url(#g1)"/>
-  <circle class="anim drift2" cx="760" cy="40" r="200" fill="url(#g2)"/>
-  <circle class="anim drift3" cx="520" cy="250" r="150" fill="url(#g3)"/>
-  <path class="anim flow" d="M-20,268 C140,242 260,298 420,268 C580,238 700,300 980,262" fill="none" stroke="url(#wave)" stroke-width="3" stroke-dasharray="14 18" opacity="0.9"/>
-  <path d="M-20,286 C160,262 300,308 460,286 C620,264 740,308 980,280" fill="none" stroke="#1e1b2e" stroke-width="1" opacity="0.25"/>
+  <rect width="960" height="380" fill="#f7f4ff"/>
+  <line class="anim flow" x1="72" y1="58" x2="168" y2="34" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="168" y1="34" x2="270" y2="72" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="270" y1="72" x2="372" y2="40" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="372" y1="40" x2="478" y2="78" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="478" y1="78" x2="584" y2="46" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="584" y1="46" x2="688" y2="84" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="96" y1="132" x2="214" y2="118" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="214" y1="118" x2="360" y2="136" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="360" y1="136" x2="508" y2="122" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="508" y1="122" x2="690" y2="128" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="64" y1="292" x2="176" y2="332" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="176" y1="332" x2="308" y2="300" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="308" y1="300" x2="448" y2="340" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="448" y1="340" x2="590" y2="308" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="590" y1="308" x2="724" y2="286" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="72" y1="58" x2="96" y2="132" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="270" y1="72" x2="214" y2="118" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="478" y1="78" x2="508" y2="122" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="688" y1="84" x2="690" y2="128" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="688" y1="84" x2="760" y2="64" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="760" y1="64" x2="868" y2="96" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="690" y1="128" x2="868" y2="96" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="724" y1="286" x2="868" y2="96" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><line class="anim flow" x1="584" y1="46" x2="508" y2="122" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 7" opacity="0.75"/><circle class="anim pulse" style="animation-delay:0.00s" cx="72" cy="58" r="4.6" fill="#6d28d9"/><circle class="anim pulse" style="animation-delay:0.12s" cx="168" cy="34" r="3.4" fill="#be123c"/><circle class="anim pulse" style="animation-delay:0.24s" cx="270" cy="72" r="3.4" fill="#0369a1"/><circle class="anim pulse" style="animation-delay:0.36s" cx="372" cy="40" r="4.6" fill="#b45309"/><circle class="anim pulse" style="animation-delay:0.48s" cx="478" cy="78" r="3.4" fill="#6d28d9"/><circle class="anim pulse" style="animation-delay:0.60s" cx="584" cy="46" r="3.4" fill="#be123c"/><circle class="anim pulse" style="animation-delay:0.72s" cx="688" cy="84" r="4.6" fill="#0369a1"/><circle class="anim pulse" style="animation-delay:0.84s" cx="96" cy="132" r="3.4" fill="#b45309"/><circle class="anim pulse" style="animation-delay:0.96s" cx="214" cy="118" r="3.4" fill="#6d28d9"/><circle class="anim pulse" style="animation-delay:1.08s" cx="360" cy="136" r="4.6" fill="#be123c"/><circle class="anim pulse" style="animation-delay:1.20s" cx="508" cy="122" r="3.4" fill="#0369a1"/><circle class="anim pulse" style="animation-delay:1.32s" cx="690" cy="128" r="3.4" fill="#b45309"/><circle class="anim pulse" style="animation-delay:1.44s" cx="64" cy="292" r="4.6" fill="#6d28d9"/><circle class="anim pulse" style="animation-delay:1.56s" cx="176" cy="332" r="3.4" fill="#be123c"/><circle class="anim pulse" style="animation-delay:1.68s" cx="308" cy="300" r="3.4" fill="#0369a1"/><circle class="anim pulse" style="animation-delay:1.80s" cx="448" cy="340" r="4.6" fill="#b45309"/><circle class="anim pulse" style="animation-delay:1.92s" cx="590" cy="308" r="3.4" fill="#6d28d9"/><circle class="anim pulse" style="animation-delay:2.04s" cx="724" cy="286" r="3.4" fill="#be123c"/><circle class="anim pulse" style="animation-delay:2.16s" cx="760" cy="64" r="4.6" fill="#0369a1"/><circle class="anim pulse" style="animation-delay:2.28s" cx="868" cy="96" r="3.4" fill="#b45309"/>
+  <circle class="anim pulse" cx="812" cy="168" r="86" fill="url(#coreglow)"/>
+  <circle cx="812" cy="168" r="54" fill="none" stroke="#ddd6fe" stroke-width="1.5"/>
+  <circle cx="812" cy="168" r="36" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+  <circle cx="812" cy="168" r="12" fill="#6d28d9"/>
+  <g class="spin">
+    <circle cx="812" cy="78" r="5" fill="#b45309"/>
+    <circle cx="902" cy="168" r="4" fill="#0369a1"/>
+    <circle cx="812" cy="258" r="4" fill="#be123c"/>
+    <circle cx="722" cy="168" r="3.5" fill="#1e1b2e"/>
+  </g>
+  <g class="particle"><circle r="4" fill="#b45309"><animateMotion dur="5.6s" repeatCount="indefinite" path="M72,58 C260,20 560,40 812,168"/></circle></g><g class="particle"><circle r="4" fill="#0369a1"><animateMotion dur="6.4s" repeatCount="indefinite" path="M64,292 C280,360 620,300 812,168"/></circle></g><g class="particle"><circle r="4" fill="#be123c"><animateMotion dur="4.4s" repeatCount="indefinite" path="M478,78 C640,90 740,70 812,168"/></circle></g>
 </g>
-<text x="56" y="118" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700">Midhun Krishnan</text>
-<text x="56" y="158" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22">Python &amp; Generative AI</text>
-<text x="56" y="190" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16">Backend and AI apps · Thiruvananthapuram</text>
-<text x="56" y="222" fill="#b45309" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Open to Python and GenAI internships</text>
+<text x="56" y="196" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700">Midhun Krishnan</text>
+<text class="cycle" style="--d:0s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">Python &amp; Generative AI</text><text class="cycle" style="--d:-2.8s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">backend and AI apps</text><text class="cycle" style="--d:-5.6s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">open to internships</text>
+<text class="static" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Python &amp; Generative AI · open to internships</text>
 </svg>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="18" viewBox="0 0 720 18" role="presentation">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="52" viewBox="0 0 880 52" role="img" aria-labelledby="title">
+<title id="title">What I build</title>
 <style>
 .drift { animation: drift 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .drift2 { animation: drift2 12s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -16,13 +17,16 @@
 @keyframes packet { to { transform: translateX(640px); } }
 @keyframes cycle { 0% { opacity: 0; } 6% { opacity: 1; } 30% { opacity: 1; } 36%,100% { opacity: 0; } }
 .static { display: none; }
+.spin { transform-box: view-box; transform-origin: 812px 168px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .anim { animation: none !important; }
-  .cycle { display: none !important; }
+  .anim, .spin { animation: none !important; }
+  .cycle, .particle { display: none !important; }
   .static { display: inline !important; }
 }
 </style>
-<line x1="0" y1="9" x2="720" y2="9" stroke="#3a3454" stroke-width="2"/>
-<line class="anim flow" x1="0" y1="9" x2="720" y2="9" stroke="#a78bfa" stroke-width="2" stroke-dasharray="48 672" stroke-linecap="round"/>
-<circle class="anim packet" cx="0" cy="9" r="3.5" fill="#fbbf24"/>
+<text x="2" y="26" fill="#f5f3ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">What I build</text>
+<line x1="2" y1="40" x2="878" y2="40" stroke="#3a3454" stroke-width="2"/>
+<line class="anim flow" x1="2" y1="40" x2="878" y2="40" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="72 806" stroke-linecap="round"/>
+<circle class="anim pulse" cx="8" cy="40" r="4" fill="#fbbf24"/>
 </svg>

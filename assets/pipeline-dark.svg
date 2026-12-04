@@ -18,9 +18,11 @@
 @keyframes packet { to { transform: translateX(640px); } }
 @keyframes cycle { 0% { opacity: 0; } 6% { opacity: 1; } 30% { opacity: 1; } 36%,100% { opacity: 0; } }
 .static { display: none; }
+.spin { transform-box: view-box; transform-origin: 812px 168px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .anim { animation: none !important; }
-  .cycle { display: none !important; }
+  .anim, .spin { animation: none !important; }
+  .cycle, .particle { display: none !important; }
   .static { display: inline !important; }
 }
 </style>
