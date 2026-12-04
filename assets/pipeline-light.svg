@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="230" viewBox="0 0 880 230" role="img" aria-labelledby="title desc">
+<title id="title">How the apps are built</title>
+<desc id="desc">Data, embeddings in Qdrant, retrieval, a language model, then the app. The path Midhun uses in his AI projects.</desc>
+<style>
+.drift { animation: drift 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.drift2 { animation: drift2 12s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.drift3 { animation: drift3 10s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.flow { animation: flow 7s linear infinite; }
+.pulse { animation: pulse 3.2s ease-in-out infinite; }
+.packet { animation: packet 3.4s linear infinite; }
+.cycle { animation: cycle 7.5s linear infinite; animation-delay: var(--d, 0s); }
+@keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(36px,16px); } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-28px,20px); } }
+@keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(18px,-14px); } }
+@keyframes flow { to { stroke-dashoffset: -720; } }
+@keyframes pulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes packet { to { transform: translateX(640px); } }
+@keyframes cycle { 0% { opacity: 0; } 6% { opacity: 1; } 30% { opacity: 1; } 36%,100% { opacity: 0; } }
+.static { display: none; }
+.spin { transform-box: view-box; transform-origin: 812px 168px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .anim, .spin { animation: none !important; }
+  .cycle, .particle { display: none !important; }
+  .static { display: inline !important; }
+}
+</style>
+<rect width="880" height="230" rx="24" fill="#f7f4ff"/>
+<g class="anim pulse" style="animation-delay:0.00s"><polygon points="88,28 156,58 88,88 20,58" fill="#ffffff" stroke="#0369a1" stroke-width="2"/><polygon points="20,58 88,88 88,124 20,94" fill="#ffffff" stroke="#0369a1" stroke-width="2"/><polygon points="156,58 88,88 88,124 156,94" fill="#ffffff" stroke="#0369a1" stroke-width="2"/><text x="88" y="156" text-anchor="middle" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Data</text><text x="88" y="178" text-anchor="middle" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">sources</text></g>
+<line x1="176" y1="78" x2="212" y2="78" stroke="#ddd6fe" stroke-width="2"/>
+<g class="anim pulse" style="animation-delay:0.35s"><polygon points="256,28 324,58 256,88 188,58" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><polygon points="188,58 256,88 256,124 188,94" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><polygon points="324,58 256,88 256,124 324,94" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><text x="256" y="156" text-anchor="middle" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Qdrant</text><text x="256" y="178" text-anchor="middle" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">embeddings</text></g>
+<line x1="344" y1="78" x2="380" y2="78" stroke="#ddd6fe" stroke-width="2"/>
+<g class="anim pulse" style="animation-delay:0.70s"><polygon points="424,28 492,58 424,88 356,58" fill="#ffffff" stroke="#be123c" stroke-width="2"/><polygon points="356,58 424,88 424,124 356,94" fill="#ffffff" stroke="#be123c" stroke-width="2"/><polygon points="492,58 424,88 424,124 492,94" fill="#ffffff" stroke="#be123c" stroke-width="2"/><text x="424" y="156" text-anchor="middle" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">RAG</text><text x="424" y="178" text-anchor="middle" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">retrieve</text></g>
+<line x1="512" y1="78" x2="548" y2="78" stroke="#ddd6fe" stroke-width="2"/>
+<g class="anim pulse" style="animation-delay:1.05s"><polygon points="592,28 660,58 592,88 524,58" fill="#ffffff" stroke="#b45309" stroke-width="2"/><polygon points="524,58 592,88 592,124 524,94" fill="#ffffff" stroke="#b45309" stroke-width="2"/><polygon points="660,58 592,88 592,124 660,94" fill="#ffffff" stroke="#b45309" stroke-width="2"/><text x="592" y="156" text-anchor="middle" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">LLM</text><text x="592" y="178" text-anchor="middle" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">reason</text></g>
+<line x1="680" y1="78" x2="716" y2="78" stroke="#ddd6fe" stroke-width="2"/>
+<g class="anim pulse" style="animation-delay:1.40s"><polygon points="760,28 828,58 760,88 692,58" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><polygon points="692,58 760,88 760,124 692,94" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><polygon points="828,58 760,88 760,124 828,94" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><text x="760" y="156" text-anchor="middle" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">App</text><text x="760" y="178" text-anchor="middle" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">ship</text></g>
+<circle class="anim packet" cx="70" cy="78" r="4" fill="#b45309"/></svg>

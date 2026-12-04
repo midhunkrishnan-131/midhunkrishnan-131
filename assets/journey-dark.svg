@@ -1,17 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="320" viewBox="0 0 440 320" role="img" aria-labelledby="title desc">
-<title id="title">Journey of Midhun Krishnan</title>
-<desc id="desc">From IT support at ICICI Prudential, to self-taught Python, to Generative AI. BCA at Yenepoya University, expected 2028. Open to Python and GenAI internships.</desc>
-<rect width="440" height="320" rx="16" fill="#070b10"/>
-<rect x="1.25" y="1.25" width="437.5" height="317.5" rx="15" fill="none" stroke="#1f6f43" stroke-width="1.5"/>
-<circle cx="18" cy="18" r="3.5" fill="#1f9a4a"/>
-<circle cx="30" cy="18" r="3.5" fill="#3ddc84"/>
-<circle cx="42" cy="18" r="3.5" fill="#145c32"/>
-<text x="54" y="22" fill="#3ddc84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">journey.log</text>
-<path d="M14 34 H426" stroke="#143d28" stroke-width="1"/>
-<path d="M32 64 V236" stroke="#143d28" stroke-width="2" stroke-linecap="round"/>
-<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.15s" dur="0.35s" fill="freeze"/><circle cx="32" cy="72" r="6" fill="#070b10" stroke="#3ddc84" stroke-width="2"/><text x="52" y="64" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">01</text><text x="84" y="64" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="16" font-weight="700">IT support</text><text x="52" y="88" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">ICICI Prudential. Non-IT background.</text></g>
-<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.33s" dur="0.35s" fill="freeze"/><circle cx="32" cy="140" r="6" fill="#070b10" stroke="#3ddc84" stroke-width="2"/><text x="52" y="132" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">02</text><text x="84" y="132" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="16" font-weight="700">Self-taught Python</text><text x="52" y="156" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">Backends, APIs, and LLM clients.</text></g>
-<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.51s" dur="0.35s" fill="freeze"/><circle cx="32" cy="208" r="6" fill="#070b10" stroke="#3ddc84" stroke-width="2"/><text x="52" y="200" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="12">03</text><text x="84" y="200" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="16" font-weight="700">Generative AI</text><text x="52" y="224" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">BCA at Yenepoya University, 2028.</text></g>
-<g opacity="1"><animate attributeName="opacity" values="0;1" begin="0.75s" dur="0.35s" fill="freeze"/><text x="32" y="292" fill="#e3b341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="13">open to Python &amp; GenAI internships</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" role="img" aria-labelledby="title desc">
+<title id="title">Journey</title>
+<desc id="desc">From IT support at ICICI Prudential, to self-taught Python, to Generative AI while studying for a BCA at Yenepoya University, 2028. Training at BlackBox Learning, an AI academy in Kerala.</desc>
+<style>
+.drift { animation: drift 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.drift2 { animation: drift2 12s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.drift3 { animation: drift3 10s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.flow { animation: flow 7s linear infinite; }
+.pulse { animation: pulse 3.2s ease-in-out infinite; }
+.packet { animation: packet 3.4s linear infinite; }
+.cycle { animation: cycle 7.5s linear infinite; animation-delay: var(--d, 0s); }
+@keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(36px,16px); } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-28px,20px); } }
+@keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(18px,-14px); } }
+@keyframes flow { to { stroke-dashoffset: -720; } }
+@keyframes pulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes packet { to { transform: translateX(640px); } }
+@keyframes cycle { 0% { opacity: 0; } 6% { opacity: 1; } 30% { opacity: 1; } 36%,100% { opacity: 0; } }
+.static { display: none; }
+.spin { transform-box: view-box; transform-origin: 812px 168px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .anim, .spin { animation: none !important; }
+  .cycle, .particle { display: none !important; }
+  .static { display: inline !important; }
+}
+</style>
+<rect width="720" height="290" rx="24" fill="#12101c"/>
+<path d="M48,40 V248" stroke="#3a3454" stroke-width="2"/>
+<circle class="anim pulse" style="animation-delay:0.00s" cx="48" cy="48" r="7" fill="#12101c" stroke="#a78bfa" stroke-width="3"/><text x="76" y="42" fill="#fb7185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">01</text><text x="108" y="42" fill="#f5f3ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">IT support</text><text x="76" y="64" fill="#b7b0c9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">ICICI Prudential. A non-IT start.</text>
+<circle class="anim pulse" style="animation-delay:0.35s" cx="48" cy="106" r="7" fill="#12101c" stroke="#a78bfa" stroke-width="3"/><text x="76" y="100" fill="#fb7185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">02</text><text x="108" y="100" fill="#f5f3ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Self-taught Python</text><text x="76" y="122" fill="#b7b0c9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Backends, APIs, and LLM clients.</text>
+<circle class="anim pulse" style="animation-delay:0.70s" cx="48" cy="164" r="7" fill="#12101c" stroke="#a78bfa" stroke-width="3"/><text x="76" y="158" fill="#fb7185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">03</text><text x="108" y="158" fill="#f5f3ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Generative AI</text><text x="76" y="180" fill="#b7b0c9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">BCA, Yenepoya University, 2028.</text>
+<circle class="anim pulse" style="animation-delay:1.05s" cx="48" cy="222" r="7" fill="#12101c" stroke="#a78bfa" stroke-width="3"/><text x="76" y="216" fill="#fb7185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">04</text><text x="108" y="216" fill="#f5f3ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">BlackBox Learning</text><text x="76" y="238" fill="#b7b0c9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">An AI academy in Kerala.</text>
 </svg>

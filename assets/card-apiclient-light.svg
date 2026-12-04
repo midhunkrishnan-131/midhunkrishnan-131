@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="156" viewBox="0 0 440 156" role="img">
+<title>API client</title>
+<desc>Python HTTP client. Session reuse, retries on 429 and 5xx, exponential backoff, and page-by-page pagination.</desc>
+<rect width="440" height="156" rx="20" fill="#f7f4ff"/>
+<rect x="1" y="1" width="438" height="154" rx="19" fill="none" stroke="#ddd6fe" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="156" rx="4" fill="#6d28d9"/>
+<text x="28" y="40" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">API client</text>
+<text x="28" y="70" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Python HTTP client.</text>
+<text x="28" y="90" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Session reuse, retries on 429 and 5xx,</text>
+<text x="28" y="110" fill="#5b5670" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">exponential backoff, and page-by-page pagination.</text>
+<text x="28" y="136" fill="#be123c" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Python · requests</text>
+</svg>

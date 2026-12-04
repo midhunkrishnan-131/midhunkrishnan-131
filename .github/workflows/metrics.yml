@@ -1,0 +1,50 @@
+# Rebuilds the Lumen Field metrics dashboard from public GitHub data
+# and commits the SVGs when they change. Uses GITHUB_TOKEN only.
+# No repository secrets and no personal access token.
+
+name: refresh metrics dashboard
+
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics-dashboard
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Render metrics SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/build_metrics.py
+
+      - name: Commit dashboard if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/metrics-dark.svg assets/metrics-light.svg
+          if git diff --cached --quiet; then
+            echo "Metrics SVGs are unchanged."
+          else
+            git commit -m "Refresh the Lumen Field metrics dashboard."
+            git push
+          fi

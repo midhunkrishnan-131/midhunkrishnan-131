@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="156" viewBox="0 0 440 156" role="img">
+<title>DevAssist</title>
+<desc>Command-line LLM client. Multi-turn chat, streaming, strict JSON, and a validated tool-calling loop.</desc>
+<rect width="440" height="156" rx="20" fill="#12101c"/>
+<rect x="1" y="1" width="438" height="154" rx="19" fill="none" stroke="#3a3454" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="156" rx="4" fill="#a78bfa"/>
+<text x="28" y="40" fill="#f5f3ff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">DevAssist</text>
+<text x="28" y="70" fill="#b7b0c9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Command-line LLM client.</text>
+<text x="28" y="90" fill="#b7b0c9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Multi-turn chat, streaming, strict JSON,</text>
+<text x="28" y="110" fill="#b7b0c9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">and a validated tool-calling loop.</text>
+<text x="28" y="136" fill="#fb7185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Python · Pydantic · OpenAI</text>
+</svg>
