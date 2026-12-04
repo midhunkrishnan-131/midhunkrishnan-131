@@ -40,6 +40,7 @@ query($login: String!) {
     name
     createdAt
     followers { totalCount }
+    packages { totalCount }
     repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER) {
       totalCount
       nodes {
@@ -50,6 +51,7 @@ query($login: String!) {
         diskUsage
         watchers { totalCount }
         licenseInfo { spdxId }
+        releases { totalCount }
         languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name } }
         }
@@ -86,6 +88,8 @@ class Metrics:
     forks: int
     watchers: int
     disk_kb: int
+    releases: int
+    packages: int
     license_name: str
     license_note: str
     contributed_to: int
@@ -252,7 +256,7 @@ def fetch(tok: str) -> Metrics:
 
     created = datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00"))
     repos = user["repositories"]["nodes"]
-    stars = forks = watchers = disk = 0
+    stars = forks = watchers = disk = releases = 0
     licenses: Counter[str] = Counter()
     languages: Counter[str] = Counter()
     for repo in repos:
@@ -260,6 +264,7 @@ def fetch(tok: str) -> Metrics:
         forks += int(repo["forkCount"] or 0)
         watchers += int((repo.get("watchers") or {}).get("totalCount") or 0)
         disk += int(repo["diskUsage"] or 0)
+        releases += int((repo.get("releases") or {}).get("totalCount") or 0)
         spdx = (repo.get("licenseInfo") or {}).get("spdxId") or ""
         licenses[spdx or "None"] += 1
         if repo["isFork"]:
@@ -305,6 +310,8 @@ def fetch(tok: str) -> Metrics:
         forks=forks,
         watchers=watchers,
         disk_kb=disk,
+        releases=releases,
+        packages=int((user.get("packages") or {}).get("totalCount") or 0),
         license_name=license_name,
         license_note=license_note,
         contributed_to=int(user["repositoriesContributedTo"]["totalCount"]),
@@ -375,8 +382,8 @@ def svg(theme: dict[str, object], data: Metrics) -> str:
         (
             "<desc>Public GitHub metrics for "
             f"{esc(data.login)}. Contributions, streaks, languages by bytes, "
-            "and recent public push times. Lines of code, packages, releases, "
-            "and mastery scores are omitted.</desc>"
+            "and recent public push times. Lines added and removed are omitted "
+            "because the stats API did not return them.</desc>"
         ),
         "<style>",
         f"text {{ font-family: {FONT}; }}",
@@ -432,7 +439,7 @@ def svg(theme: dict[str, object], data: Metrics) -> str:
         text(
             36,
             608,
-            "Lines of code, packages, and releases are left out. This token cannot read them reliably.",
+            "Lines added and removed are left out. The stats API did not return them.",
             11,
             theme["dim"],
             500,
@@ -467,20 +474,22 @@ def column_facts(theme: dict[str, object], data: Metrics, joined: str, on_github
         ("Forks", str(data.forks)),
         ("Watchers", str(data.watchers)),
         ("Disk", disk_label(data.disk_kb)),
+        ("Releases", str(data.releases)),
+        ("Packages", str(data.packages)),
         ("Top license", data.license_name),
         ("On repos", data.license_note),
         ("Best day", f"{data.best_day} contributions"),
     ]
     lines = [
         f'<rect x="32" y="142" width="268" height="442" rx="14" fill="{theme["bg"]}" stroke="{theme["line"]}"/>',
-        text(48, 170, data.name or data.login, 16, theme["text"], 650),
-        text(48, 190, data.login, 12, theme["muted"], 500),
+        text(48, 168, data.name or data.login, 16, theme["text"], 650),
+        text(48, 186, data.login, 12, theme["muted"], 500),
     ]
-    y = 224
+    y = 216
     for label, value in rows:
         lines.append(text(48, y, label, 12, theme["dim"], 500))
         lines.append(text(284, y, value, 12, theme["text"], 600, 0, "end"))
-        y += 36
+        y += 32
     return "\n".join(lines)
 
 
@@ -737,6 +746,8 @@ def self_test() -> None:
         forks=0,
         watchers=0,
         disk_kb=10,
+        releases=0,
+        packages=0,
         license_name="None",
         license_note="1 of 1 repos",
         contributed_to=0,
