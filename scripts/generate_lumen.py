@@ -127,19 +127,19 @@ def hero(c: dict[str, str]) -> str:
             f'</circle></g>'
         )
     roles = [
-        ("Python &amp; Generative AI", "0s"),
+        ("Python & Generative AI", "0s"),
         ("backend and AI apps", "-2.8s"),
-        ("open to internships", "-5.6s"),
+        ("AI Systems Engineer at Reach Us Business Hub", "-5.6s"),
     ]
     role_lines = "".join(
         f'<text class="cycle" style="--d:{delay}" x="56" y="250" fill="{c["violet"]}" '
-        f'font-family="{FONT}" font-size="22" font-weight="600" opacity="0">{label}</text>'
+        f'font-family="{FONT}" font-size="22" font-weight="600" opacity="0">{esc(label)}</text>'
         for label, delay in roles
     )
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">
 <title id="title">Midhun Krishnan</title>
-<desc id="desc">Midhun Krishnan. Python and Generative AI developer. Backend and AI apps. Open to internships. Particles drift through a constellation into a language-model core.</desc>
+<desc id="desc">Midhun Krishnan. Python and Generative AI developer. Backend and AI apps. AI Systems Engineer at Reach Us Business Hub. Particles drift through a constellation into a language-model core.</desc>
 <defs>
   <radialGradient id="coreglow" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="{c["violet"]}" stop-opacity="0.9"/>
@@ -166,7 +166,7 @@ def hero(c: dict[str, str]) -> str:
 </g>
 <text x="56" y="196" fill="{c["text"]}" font-family="{FONT}" font-size="52" font-weight="700">Midhun Krishnan</text>
 {role_lines}
-<text class="static" x="56" y="250" fill="{c["violet"]}" font-family="{FONT}" font-size="22" font-weight="600">Python &amp; Generative AI · open to internships</text>
+<text class="static" x="56" y="250" fill="{c["violet"]}" font-family="{FONT}" font-size="22" font-weight="600">AI Systems Engineer at Reach Us Business Hub</text>
 </svg>
 '''
 
@@ -212,29 +212,55 @@ def pipeline(c: dict[str, str]) -> str:
 
 
 def journey(c: dict[str, str]) -> str:
+    """Chronological path. The last step is the current role and stays highlighted.
+
+    BCA is parallel study, so it sits under the timeline instead of as a step.
+    """
     steps = [
-        ("01", "IT support", "ICICI Prudential. A non-IT start."),
-        ("02", "Self-taught Python", "Backends, APIs, and LLM clients."),
-        ("03", "Generative AI", "BCA, Yenepoya University, 2028."),
-        ("04", "BlackBox Learning", "An AI academy in Kerala."),
+        ("01", "IT support", "ICICI Prudential Life Insurance. Nov 2024–Nov 2026. A non-IT start.", False),
+        ("02", "Self-taught Python", "Backends, APIs, and LLM clients.", False),
+        ("03", "BlackBox Learning", "Generative AI program. LLMs, RAG pipelines, vector search, production-style APIs.", False),
+        ("04", "PRCEPTION", "SEO / web development intern, Tealcore Ventures, Aug 2026–Dec 2026.", False),
+        ("05", "AI Systems Engineer", "Reach Us Business Hub. Started December 2026.", True),
     ]
+    width, height = 720, 430
+    y0, gap = 46, 64
+    last_y = y0 + (len(steps) - 1) * gap
     body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Journey</title>',
-        '<desc id="desc">From IT support at ICICI Prudential, to self-taught Python, to Generative AI while studying for a BCA at Yenepoya University, 2028. Training at BlackBox Learning, an AI academy in Kerala.</desc>',
+        '<desc id="desc">IT support at ICICI Prudential Life Insurance, November 2024 to November 2026, a non-IT start. Self-taught Python. Generative AI Developer Program at BlackBox Learning: LLMs, RAG pipelines, vector search, and production-style APIs. SEO and web development intern at PRCEPTION (Tealcore Ventures), August 2026 to December 2026. Now AI Systems Engineer at Reach Us Business Hub, since December 2026. BCA, Yenepoya University, expected 2028.</desc>',
         MOTION,
-        f'<rect width="720" height="290" rx="24" fill="{c["bg"]}"/>',
-        f'<path d="M48,40 V248" stroke="{c["line"]}" stroke-width="2"/>',
+        f'<rect width="{width}" height="{height}" rx="24" fill="{c["bg"]}"/>',
+        f'<path d="M48,{y0 - 8} V{last_y}" stroke="{c["line"]}" stroke-width="2"/>',
+        f'<path d="M48,{y0 + (len(steps) - 2) * gap} V{last_y}" stroke="{c["gold"]}" stroke-width="2"/>',
     ]
-    for i, (num, title, detail) in enumerate(steps):
-        y = 48 + i * 58
+    for i, (num, title, detail, current) in enumerate(steps):
+        y = y0 + i * gap
+        if current:
+            body.append(
+                f'<circle class="anim pulse" style="animation-delay:{i * 0.35:.2f}s" cx="48" cy="{y}" r="13" fill="none" stroke="{c["gold"]}" stroke-width="1.5"/>'
+                f'<circle cx="48" cy="{y}" r="7" fill="{c["gold"]}"/>'
+                f'<text x="76" y="{y - 6}" fill="{c["gold"]}" font-family="{FONT}" font-size="12" font-weight="700">{num}</text>'
+                f'<text x="108" y="{y - 6}" fill="{c["text"]}" font-family="{FONT}" font-size="18" font-weight="700">{esc(title)}</text>'
+                f'<rect x="330" y="{y - 22}" width="46" height="18" rx="9" fill="{c["gold"]}"/>'
+                f'<text x="353" y="{y - 9}" text-anchor="middle" fill="{c["bg"]}" font-family="{FONT}" font-size="11" font-weight="700">Now</text>'
+            )
+        else:
+            body.append(
+                f'<circle class="anim pulse" style="animation-delay:{i * 0.35:.2f}s" cx="48" cy="{y}" r="7" fill="{c["bg"]}" stroke="{c["violet"]}" stroke-width="3"/>'
+                f'<text x="76" y="{y - 6}" fill="{c["rose"]}" font-family="{FONT}" font-size="12">{num}</text>'
+                f'<text x="108" y="{y - 6}" fill="{c["text"]}" font-family="{FONT}" font-size="18" font-weight="700">{esc(title)}</text>'
+            )
         body.append(
-            f'<circle class="anim pulse" style="animation-delay:{i * 0.35:.2f}s" cx="48" cy="{y}" r="7" fill="{c["bg"]}" stroke="{c["violet"]}" stroke-width="3"/>'
-            f'<text x="76" y="{y - 6}" fill="{c["rose"]}" font-family="{FONT}" font-size="12">{num}</text>'
-            f'<text x="108" y="{y - 6}" fill="{c["text"]}" font-family="{FONT}" font-size="18" font-weight="700">{esc(title)}</text>'
             f'<text x="76" y="{y + 16}" fill="{c["muted"]}" font-family="{FONT}" font-size="14">{esc(detail)}</text>'
         )
+    footer_y = last_y + 58
+    body.append(
+        f'<line x1="76" y1="{footer_y - 24}" x2="680" y2="{footer_y - 24}" stroke="{c["line"]}" stroke-width="1"/>'
+        f'<text x="76" y="{footer_y}" fill="{c["muted"]}" font-family="{FONT}" font-size="14">BCA, Yenepoya University · expected 2028</text>'
+    )
     body.append("</svg>")
     return "\n".join(body)
 
@@ -253,6 +279,14 @@ def header(c: dict[str, str], title: str) -> str:
 
 
 PROJECTS = [
+    (
+        "windowagent",
+        "MYX Windows Agent",
+        "Standalone Windows agent for MYX AI.",
+        "Read-only local security audits",
+        "for Windows 10 and Windows 11.",
+        "Python",
+    ),
     (
         "myx",
         "MYX AI",

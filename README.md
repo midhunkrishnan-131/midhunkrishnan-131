@@ -9,10 +9,15 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-  <img src="assets/hero-dark.svg" width="100%" alt="Midhun Krishnan. Python and Generative AI. Backend and AI apps. Open to internships." />
+  <img src="assets/hero-dark.svg" width="100%" alt="Midhun Krishnan. Python and Generative AI. Backend and AI apps. AI Systems Engineer at Reach Us Business Hub." />
 </picture>
 
 Based in Thiruvananthapuram, Kerala.
+
+<p>
+<strong>Now</strong> — AI Systems Engineer at Reach Us Business Hub.<br/>
+Building a transformer and a small LLM from scratch (Attention Is All You Need, plus RoPE, grouped-query attention, RMSNorm, SwiGLU, Mixture-of-Experts, and Mamba), the <a href="https://github.com/midhunkrishnan-131/window_agent">MYX AI Windows agent</a>, and <a href="https://github.com/lumo-search/lumo-search-platform">LUMO</a> privacy-first AI search.
+</p>
 
 <br/>
 
@@ -35,6 +40,19 @@ Based in Thiruvananthapuram, Kerala.
 </picture>
 
 <table>
+<tr>
+<td colspan="2" align="center">
+
+<a href="https://github.com/midhunkrishnan-131/window_agent">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-windowagent-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/card-windowagent-light.svg" />
+  <img src="assets/card-windowagent-dark.svg" width="50%" alt="MYX Windows Agent. Standalone Windows agent for MYX AI. Read-only local security audits for Windows 10 and Windows 11." />
+</picture>
+</a>
+
+</td>
+</tr>
 <tr>
 <td width="50%" align="center">
 
@@ -111,8 +129,6 @@ Based in Thiruvananthapuram, Kerala.
 
 CodeDoctor demo: [midhunkrishnan-131.github.io/CodeDoctor--AI](https://midhunkrishnan-131.github.io/CodeDoctor--AI/) · Pages site: [github-portfolio](https://midhunkrishnan-131.github.io/github-portfolio/)
 
-Learning LLM agents, RAG, and MLOps.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/head-pipeline-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/head-pipeline-light.svg" />
@@ -156,7 +172,7 @@ Learning LLM agents, RAG, and MLOps.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/journey-light.svg" />
-  <img src="assets/journey-dark.svg" width="640" alt="Journey: IT support at ICICI Prudential, self-taught Python, Generative AI. BCA at Yenepoya University, 2028. BlackBox Learning, an AI academy in Kerala." />
+  <img src="assets/journey-dark.svg" width="640" alt="Journey: IT support at ICICI Prudential Life Insurance, November 2024 to November 2026, a non-IT start. Self-taught Python. Generative AI Developer Program at BlackBox Learning. SEO and web development intern at PRCEPTION (Tealcore Ventures), August 2026 to December 2026. Now AI Systems Engineer at Reach Us Business Hub, since December 2026. BCA, Yenepoya University, expected 2028." />
 </picture>
 
 </p>

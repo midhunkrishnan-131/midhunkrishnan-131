@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
 <title id="title">Midhun Krishnan</title>
-<desc id="desc">Midhun Krishnan. Python and Generative AI developer. Backend and AI apps. Open to internships. Particles drift through a constellation into a language-model core.</desc>
+<desc id="desc">Midhun Krishnan. Python and Generative AI developer. Backend and AI apps. AI Systems Engineer at Reach Us Business Hub. Particles drift through a constellation into a language-model core.</desc>
 <defs>
   <radialGradient id="coreglow" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.9"/>
@@ -50,6 +50,6 @@
   <g class="particle"><circle r="4" fill="#b45309"><animateMotion dur="5.6s" repeatCount="indefinite" path="M72,58 C260,20 560,40 812,168"/></circle></g><g class="particle"><circle r="4" fill="#0369a1"><animateMotion dur="6.4s" repeatCount="indefinite" path="M64,292 C280,360 620,300 812,168"/></circle></g><g class="particle"><circle r="4" fill="#be123c"><animateMotion dur="4.4s" repeatCount="indefinite" path="M478,78 C640,90 740,70 812,168"/></circle></g>
 </g>
 <text x="56" y="196" fill="#1e1b2e" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700">Midhun Krishnan</text>
-<text class="cycle" style="--d:0s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">Python &amp; Generative AI</text><text class="cycle" style="--d:-2.8s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">backend and AI apps</text><text class="cycle" style="--d:-5.6s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">open to internships</text>
-<text class="static" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Python &amp; Generative AI · open to internships</text>
+<text class="cycle" style="--d:0s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">Python &amp; Generative AI</text><text class="cycle" style="--d:-2.8s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">backend and AI apps</text><text class="cycle" style="--d:-5.6s" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" opacity="0">AI Systems Engineer at Reach Us Business Hub</text>
+<text class="static" x="56" y="250" fill="#6d28d9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">AI Systems Engineer at Reach Us Business Hub</text>
 </svg>
