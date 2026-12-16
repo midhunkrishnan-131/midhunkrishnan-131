@@ -1,0 +1,17 @@
+{
+  "name": "midhun-profile-cards",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs"
+  },
+  "dependencies": {
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "username": "midhunkrishnan-131",
+  "fullName": "Midhun Krishnan",
+  "displayName": "MIDHUN",
+  "role": "AI Systems Engineer",
+  "focus": "Python & Generative AI · backend and AI apps",
+  "location": "Thiruvananthapuram, Kerala",
+  "about": [
+    {
+      "message": "building a transformer and a small LLM from scratch",
+      "date": "Dec 2026",
+      "head": true
+    },
+    {
+      "message": "AI Systems Engineer at Reach Us Business Hub",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "SEO and web development intern at PRCEPTION",
+      "date": "Aug 2026"
+    },
+    {
+      "message": "Generative AI Developer program at BlackBox Learning",
+      "date": "2026"
+    },
+    {
+      "message": "IT support at ICICI Prudential, then self-taught Python",
+      "date": "Nov 2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Express", "icon": "express" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "SQLite", "icon": "sqlite" },
+    { "name": "Qdrant", "icon": "qdrant" },
+    { "name": "Gemini", "icon": "googlegemini" },
+    { "name": "Groq", "icon": "groq" },
+    { "name": "Ollama", "icon": "ollama" },
+    { "name": "Git", "icon": "git" }
+  ],
+  "projects": [
+    {
+      "name": "MYX AI",
+      "repo": "midhunkrishnan-131/myx-ai-windows",
+      "url": "https://github.com/midhunkrishnan-131/myx-ai-windows",
+      "description": "Authorized security checks for Windows, sites, and networks, plus a read-only agent and a Gemini/Groq analyst.",
+      "language": "TypeScript",
+      "tags": ["FastAPI", "Windows", "Gemini"]
+    },
+    {
+      "name": "CodeDoctor AI",
+      "repo": "midhunkrishnan-131/CodeDoctor--AI",
+      "url": "https://github.com/midhunkrishnan-131/CodeDoctor--AI",
+      "description": "In-browser Python workspace. Run a snippet, then Groq or Gemini explains it in full-fix or hint mode.",
+      "language": "HTML",
+      "tags": ["Python", "Monaco", "Groq"]
+    },
+    {
+      "name": "LUMO",
+      "repo": "lumo-search/lumo-search-platform",
+      "url": "https://github.com/lumo-search/lumo-search-platform",
+      "description": "Privacy-first search. FastAPI and Qdrant on the backend, with Gemini, Grok, and Ollama.",
+      "language": "Python",
+      "tags": ["FastAPI", "Qdrant", "RAG"]
+    },
+    {
+      "name": "3D Portfolio",
+      "repo": "midhunkrishnan-131/midhun-krishnan-3d-portfolio",
+      "url": "https://github.com/midhunkrishnan-131/midhun-krishnan-3d-portfolio",
+      "description": "Long-scrolling 3D chapters in Next.js and React Three Fiber.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Three.js", "GSAP"]
+    }
+  ],
+  "links": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/midhunkrishnan-131",
+      "icon": "github"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/midhun-krishnan-342084436/",
+      "icon": "linkedin"
+    },
+    {
+      "name": "Portfolio",
+      "url": "https://midhunkrishnan-131.github.io/github-portfolio/",
+      "icon": "portfolio"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:midhunmaddy84@gmail.com",
+      "icon": "gmail"
+    }
+  ]
+}
