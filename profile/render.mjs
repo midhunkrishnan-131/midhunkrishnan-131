@@ -15,28 +15,105 @@ const CARD_DIR = path.join(ROOT, "profile/cards");
 const FONT_REGULAR = path.join(ROOT, "profile/fonts/JetBrainsMono-Regular.ttf");
 const FONT_BOLD = path.join(ROOT, "profile/fonts/JetBrainsMono-Bold.ttf");
 
+const ACCENT = "#DE1218";
+const ACCENT_INK = "#F0262C";
+
+function hexRgb(hex) {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function rgbHex(r, g, b) {
+  const channel = (value) =>
+    Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, "0").toUpperCase();
+  return `#${channel(r)}${channel(g)}${channel(b)}`;
+}
+
+function mix(from, to, t) {
+  const a = hexRgb(from);
+  const b = hexRgb(to);
+  return rgbHex(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
+}
+
+function linearChannel(value) {
+  const c = value / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+function srgbChannel(value) {
+  const c = value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055;
+  return c * 255;
+}
+
+function mixLinear(from, to, t) {
+  const a = hexRgb(from).map(linearChannel);
+  const b = hexRgb(to).map(linearChannel);
+  return rgbHex(...a.map((value, index) => srgbChannel(value + (b[index] - value) * t)));
+}
+
+function contrast(foreground, background) {
+  const luminance = (hex) => {
+    const [r, g, b] = hexRgb(hex);
+    return 0.2126 * linearChannel(r) + 0.7152 * linearChannel(g) + 0.0722 * linearChannel(b);
+  };
+  const lighter = Math.max(luminance(foreground), luminance(background));
+  const darker = Math.min(luminance(foreground), luminance(background));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function readableInk(accent, background) {
+  if (contrast(accent, background) >= 4.5) return accent;
+  if (contrast(ACCENT_INK, background) >= 4.5) return ACCENT_INK;
+  throw new Error(`Accent ${accent} stays below 4.5:1 on ${background}.`);
+}
+
+function contributionShades(card, accent, dark) {
+  const stops = dark ? [0.027, 0.147, 0.397, 0.69] : [0.069, 0.211, 0.447, 0.682];
+  const blend = dark ? mixLinear : mix;
+  const shades = [...stops.map((t) => blend(card, accent, t)), accent];
+  if (shades[4] !== accent || new Set(shades).size !== shades.length) {
+    throw new Error(`Contribution ramp for ${card} is not a 5-step scale ending on ${accent}.`);
+  }
+  return shades;
+}
+
+function languageShades(accent, dark) {
+  const toward = dark ? "#FFF8F6" : "#160203";
+  const stops = dark ? [1, 0.88, 0.76, 0.64, 0.52, 0.4, 0.28, 0.16] : [1, 0.86, 0.72, 0.58, 0.44, 0.32, 0.22, 0.12];
+  const colors = stops.map((t) => (t === 1 ? accent : mix(toward, accent, t)));
+  if (colors[0] !== accent || new Set(colors).size !== colors.length) {
+    throw new Error("Language colors must stay distinct and start on the accent.");
+  }
+  return colors;
+}
+
+function buildTheme(id) {
+  const dark = id === "dark";
+  const card = dark ? "#140A0B" : "#FBF3EC";
+  return {
+    id,
+    card,
+    border: dark ? "#2E1A1C" : "#EAD3CC",
+    text: dark ? "#FBF3EC" : "#1E0B0C",
+    muted: dark ? "#A98F8B" : "#7A5E5A",
+    tile: dark ? "#1C1012" : "#FFFFFF",
+    accent: ACCENT,
+    ink: readableInk(ACCENT, card),
+    shades: contributionShades(card, ACCENT, dark),
+    languages: languageShades(ACCENT, dark),
+  };
+}
+
 const THEMES = {
-  dark: {
-    id: "dark",
-    card: "#140A0B",
-    border: "#2E1A1C",
-    text: "#FBF3EC",
-    muted: "#A98F8B",
-    tile: "#1C1012",
-    shades: ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-    languages: ["#FF5A5E", "#E1141A", "#F08A80", "#FFB4A2", "#C45C4A", "#7A3030", "#F7C6BF", "#9A0B10"],
-  },
-  light: {
-    id: "light",
-    card: "#FBF3EC",
-    border: "#EAD3CC",
-    text: "#1E0B0C",
-    muted: "#7A5E5A",
-    tile: "#FFFFFF",
-    shades: ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-    languages: ["#9A0B10", "#E1141A", "#C2410C", "#7A1F24", "#E07A6A", "#5C403C", "#F08A80", "#4A1C1E"],
-  },
+  dark: buildTheme("dark"),
+  light: buildTheme("light"),
 };
+
+for (const theme of Object.values(THEMES)) {
+  if (theme.languages.some((color) => contrast(color, theme.card) < 3)) {
+    throw new Error(`A ${theme.id} language color is below 3:1 on ${theme.card}.`);
+  }
+}
 
 const GLYPH = {
   A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -312,7 +389,7 @@ function iconMarkup(slug, cx, cy, size, theme) {
     return `<g transform="${transform}">${customIcon(slug, "#0A66C4")}</g>`;
   }
   if (slug === "groq" || slug === "portfolio") {
-    const color = slug === "portfolio" ? shade(theme, 4) : theme.text;
+    const color = slug === "portfolio" ? theme.accent : theme.text;
     return `<g transform="${transform}">${customIcon(slug, color)}</g>`;
   }
   const icon = bySlug.get(slug);
@@ -398,9 +475,9 @@ class Card {
 <defs>
 <style><![CDATA[${fonts}${motionCss(this.duration)}]]></style>
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="${shade(theme, 4)}" stop-opacity="0"/>
-<stop offset="0.5" stop-color="${shade(theme, 4)}" stop-opacity="0.55"/>
-<stop offset="1" stop-color="${shade(theme, 4)}" stop-opacity="0"/>
+<stop offset="0" stop-color="${theme.accent}" stop-opacity="0"/>
+<stop offset="0.5" stop-color="${theme.accent}" stop-opacity="0.55"/>
+<stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/>
 </linearGradient>
 <clipPath id="clip"><rect width="${width}" height="${height}" rx="18"/></clipPath>
 </defs>
@@ -421,8 +498,8 @@ function popSquare(x, y, size, from, to, delay) {
 
 function label(card, x, baseline, word, command) {
   const theme = card.theme;
-  card.raw(square(x, baseline - 12, 11, shade(theme, 4)));
-  card.text(word, x + 18, baseline, 16, shade(theme, 4), 700);
+  card.raw(square(x, baseline - 12, 11, theme.accent));
+  card.text(word, x + 18, baseline, 16, theme.ink, 700);
   card.text(command, x + 18 + measure(word, 16) + 14, baseline, 14, theme.muted, 400);
 }
 
@@ -468,7 +545,7 @@ function headerCard(config, theme) {
       const py = cursorY + row * (nameCell + nameGap);
       const noise = shade(theme, Math.floor(rand() * 3));
       const on = columns[col]?.[row] === true;
-      const final = on ? shade(theme, 4) : empty;
+      const final = on ? theme.accent : empty;
       card.raw(popSquare(px, py, nameCell, noise, final, col * 0.038));
     }
   }
@@ -480,7 +557,7 @@ function headerCard(config, theme) {
   cursorY += 30;
   card.text(config.focus, nameX, cursorY, 16, theme.muted, 400, "start", "fade");
   cursorY += 28;
-  card.raw(square(nameX, cursorY - 12, 10, shade(theme, 4), 'class="pop" style="animation-delay:0.55s"'));
+  card.raw(square(nameX, cursorY - 12, 10, theme.accent, 'class="pop" style="animation-delay:0.55s"'));
   card.text(config.location, nameX + 18, cursorY, 16, theme.muted, 400, "start", 'fade" style="animation-delay:0.55s');
 
   const desc = `${config.fullName}, ${config.role} in ${config.location}. ${config.focus}. The square portrait is four transformer attention heads assembling themselves, and ${config.displayName} lights up out of a contribution grid.`;
@@ -499,16 +576,16 @@ function aboutCard(config, theme) {
   const lastY = firstY + (config.about.length - 1) * row;
   const length = Math.max(1, lastY - firstY);
   card.raw(
-    `<line class="branch" style="--len:${length}" x1="${dotX + 5}" y1="${firstY + 5}" x2="${dotX + 5}" y2="${lastY + 5}" stroke="${shade(theme, 3)}" stroke-width="2" stroke-dasharray="${length}"/>`,
+    `<line class="branch" style="--len:${length}" x1="${dotX + 5}" y1="${firstY + 5}" x2="${dotX + 5}" y2="${lastY + 5}" stroke="${theme.accent}" stroke-width="2" stroke-dasharray="${length}"/>`,
   );
   config.about.forEach((entry, index) => {
     const y = firstY + index * row;
     const delay = 0.12 + index * 0.22;
-    card.raw(square(dotX, y, 11, shade(theme, 4), `class="pop" style="animation-delay:${num(delay)}s"`));
+    card.raw(square(dotX, y, 11, theme.accent, `class="pop" style="animation-delay:${num(delay)}s"`));
     let x = 64;
     if (entry.head) {
       const head = "(HEAD -> main)";
-      card.text(head, x, y + 11, 15, shade(theme, 3), 700, "start", `fade" style="animation-delay:${num(delay)}s`);
+      card.text(head, x, y + 11, 15, theme.ink, 700, "start", `fade" style="animation-delay:${num(delay)}s`);
       x += measure(head, 15) + 14;
     }
     card.text(entry.message, x, y + 11, 16, theme.text, 400, "start", `fade" style="animation-delay:${num(delay)}s`);
@@ -682,7 +759,7 @@ function streakCard(config, data, theme) {
             x,
             y,
             cell,
-            shade(theme, 4),
+            theme.accent,
             `class="pop" style="animation-delay:${num(1.5 + litOrder.get(day.date) * 0.12)}s"`,
           ),
         );
@@ -741,7 +818,7 @@ function projectCard(project, theme, index) {
     card.text(line, 28, 112 + lineIndex * 22, 15, card.theme.text);
   });
   const foot = 198;
-  card.raw(square(28, foot - 10, 12, shade(theme, 4)));
+  card.raw(square(28, foot - 10, 12, theme.accent));
   card.text(project.language, 48, foot, 13, theme.text);
   let chipX = 48 + measure(project.language, 13) + 16;
   for (const tag of project.tags) {
@@ -782,8 +859,8 @@ function footerCard(theme) {
   const card = new Card(theme, 12);
   const width = 1280;
   const height = 168;
-  card.raw(square(360, 40, 12, shade(theme, 4)));
-  card.text("git", 380, 51, 16, shade(theme, 4), 700, "start", "fade");
+  card.raw(square(360, 40, 12, theme.accent));
+  card.text("git", 380, 51, 16, theme.ink, 700, "start", "fade");
   card.text("push origin main", 380 + measure("git ", 16), 51, 16, theme.text, 400, "start", "fade");
   const count = 36;
   const size = 14;
@@ -794,7 +871,7 @@ function footerCard(theme) {
     const level = 2 + (i % 3 === 0 ? 2 : i % 2);
     card.raw(popSquare(x0 + i * (size + gap), 78, size, shade(theme, 0), shade(theme, Math.min(4, level)), 0.25 + i * 0.028));
   }
-  card.text("Everything up-to-date", width / 2, 132, 16, shade(theme, 4), 700, "middle", 'fade" style="animation-delay:1.55s');
+  card.text("Everything up-to-date", width / 2, 132, 16, theme.ink, 700, "middle", 'fade" style="animation-delay:1.55s');
   return card.finalize({
     width,
     height,
@@ -864,7 +941,7 @@ function achievementsCard(data, theme) {
     drawGlyph(card, glyph, ix, iy, cell, iconGap, theme, delay);
     const nameY = item.tier ? y + tileH - 40 : y + tileH - 24;
     card.text(item.name, x + tileW / 2, nameY, 15, theme.text, 700, "middle");
-    if (item.tier) card.text(item.tier, x + tileW / 2, y + tileH - 18, 14, shade(theme, 4), 700, "middle");
+    if (item.tier) card.text(item.tier, x + tileW / 2, y + tileH - 18, 14, theme.ink, 700, "middle");
     card.raw("</g>");
   });
 
@@ -872,7 +949,7 @@ function achievementsCard(data, theme) {
     const y = originY + rows * tileH + Math.max(0, rows - 1) * gap + 28 + index * 36;
     const glyph = ACHIEVEMENT_ICONS["developer-program"];
     drawGlyph(card, glyph, side, y - 16, 4, 1, theme, 0.7 + index * 0.12);
-    card.text("highlight", side + 46, y, 13, shade(theme, 4), 700, "start", `fade" style="animation-delay:${num(0.7 + index * 0.12)}s`);
+    card.text("highlight", side + 46, y, 13, theme.ink, 700, "start", `fade" style="animation-delay:${num(0.7 + index * 0.12)}s`);
     card.text(highlight, side + 46 + measure("highlight ", 13), y, 16, theme.text, 400, "start", `fade" style="animation-delay:${num(0.75 + index * 0.12)}s`);
   });
 
