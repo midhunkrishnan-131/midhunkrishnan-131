@@ -28,18 +28,18 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
-  <img src="profile/cards/stats-dark.svg" width="49%" alt="Midhun Krishnan: 46 commits, 27 PRs, 1 issues, 9 stars, 38 repos. Commit contributions are the past year. Pull requests, issues, stars, and repositories are public all-time counts. The account was created in July 2026, so the past year covers every commit contribution GitHub attributes." />
+  <img src="profile/cards/stats-dark.svg" width="49%" alt="Midhun Krishnan: 48 commits, 29 PRs, 1 issues, 9 stars, 38 repos. Commit contributions are the past year. Pull requests, issues, stars, and repositories are public all-time counts. The account was created in July 2026, so the past year covers every commit contribution GitHub attributes." />
 </picture> <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
-  <img src="profile/cards/languages-dark.svg" width="49%" alt="Share of code by bytes in public repositories: TypeScript 38% (1,694,185 bytes), JavaScript 20% (874,435 bytes), HTML 16% (709,562 bytes), Python 13% (590,317 bytes), Jupyter Notebook 7% (321,411 bytes), CSS 6% (269,217 bytes). Each square is one percent after largest-remainder rounding." />
+  <img src="profile/cards/languages-dark.svg" width="49%" alt="Share of code by bytes in public repositories: TypeScript 37% (1,694,185 bytes), JavaScript 21% (925,709 bytes), HTML 16% (712,222 bytes), Python 13% (590,317 bytes), Jupyter Notebook 7% (321,411 bytes), CSS 6% (269,217 bytes). Each square is one percent after largest-remainder rounding." />
 </picture>
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
-  <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 119 contributions in the past year. Current streak: 8 days, Dec 9 - Dec 16, 2026. Longest streak: 9 days, Nov 26 - Dec 4, 2026. The longest streak lights up one day at a time." />
+  <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 122 contributions in the past year. Current streak: 8 days, Dec 9 - Dec 16, 2026. Longest streak: 9 days, Nov 26 - Dec 4, 2026. The longest streak lights up one day at a time." />
 </picture>
 
 <picture>
