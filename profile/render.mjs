@@ -124,10 +124,6 @@ function hashCode(text) {
   return createHash("sha256").update(text).digest().readUInt32BE(0);
 }
 
-function shortHash(text) {
-  return createHash("sha256").update(text).digest("hex").slice(0, 7);
-}
-
 function shade(theme, level) {
   return theme.shades[Math.max(0, Math.min(4, level))];
 }
@@ -510,9 +506,6 @@ function aboutCard(config, theme) {
     const delay = 0.12 + index * 0.22;
     card.raw(square(dotX, y, 11, shade(theme, 4), `class="pop" style="animation-delay:${num(delay)}s"`));
     let x = 64;
-    const hash = shortHash(entry.message);
-    card.text(hash, x, y + 11, 15, shade(theme, 4), 400, "start", `fade" style="animation-delay:${num(delay)}s`);
-    x += measure(hash, 15) + 14;
     if (entry.head) {
       const head = "(HEAD -> main)";
       card.text(head, x, y + 11, 15, shade(theme, 3), 700, "start", `fade" style="animation-delay:${num(delay)}s`);

@@ -15,7 +15,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" />
-  <img src="profile/cards/about-dark.svg" width="100%" alt="A git log of Midhun Krishnan. Dec 2026: building a transformer and a small LLM from scratch. Dec 2026: AI Systems Engineer at Reach Us Business Hub. Aug 2026: SEO and web development intern at PRCEPTION. 2026: Generative AI Developer program at BlackBox Learning. Nov 2024: IT support at ICICI Prudential, then self-taught Python" />
+  <img src="profile/cards/about-dark.svg" width="100%" alt="A git log of Midhun Krishnan. Dec 2026: AI Systems Engineer at Reach Us Business Hub. Aug 2026: SEO and web development intern at PRCEPTION. 2026: Generative AI Developer program at BlackBox Learning. Nov 2024: IT support at ICICI Prudential, then self-taught Python" />
 </picture>
 
 <picture>
