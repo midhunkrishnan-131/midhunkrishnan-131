@@ -28,7 +28,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
-  <img src="profile/cards/stats-dark.svg" width="49%" alt="Midhun Krishnan: 46 commits, 26 PRs, 1 issues, 9 stars, 38 repos. Commit contributions are the past year. Pull requests, issues, stars, and repositories are public all-time counts. The account was created in July 2026, so the past year covers every commit contribution GitHub attributes." />
+  <img src="profile/cards/stats-dark.svg" width="49%" alt="Midhun Krishnan: 46 commits, 27 PRs, 1 issues, 9 stars, 38 repos. Commit contributions are the past year. Pull requests, issues, stars, and repositories are public all-time counts. The account was created in July 2026, so the past year covers every commit contribution GitHub attributes." />
 </picture> <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
@@ -39,8 +39,15 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
-  <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 118 contributions in the past year. Current streak: 8 days, Dec 9 - Dec 16, 2026. Longest streak: 9 days, Nov 26 - Dec 4, 2026. The longest streak lights up one day at a time." />
+  <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 119 contributions in the past year. Current streak: 8 days, Dec 9 - Dec 16, 2026. Longest streak: 9 days, Nov 26 - Dec 4, 2026. The longest streak lights up one day at a time." />
 </picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/achievements-light.svg" />
+  <img src="profile/cards/achievements-dark.svg" width="100%" alt="Earned GitHub achievements: Pair Extraordinaire, Pull Shark x2, YOLO, Quickdraw. Highlight: Developer Program Member." />
+</picture>
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg" />

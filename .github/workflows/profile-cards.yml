@@ -1,5 +1,7 @@
 # Regenerates the square profile cards from public GitHub data.
 # Uses the built-in GITHUB_TOKEN only. No repository secrets.
+# Achievements are scraped from the public profile tab. If that page fails,
+# the job still succeeds and the last committed achievements SVG stays.
 
 name: Profile cards
 

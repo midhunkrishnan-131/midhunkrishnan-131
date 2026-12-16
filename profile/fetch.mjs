@@ -65,6 +65,56 @@ async function gql(token, variables) {
   return body.data;
 }
 
+function decodeHtml(value) {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'");
+}
+
+export async function scrapeAchievements(login) {
+  const url = `https://github.com/${encodeURIComponent(login)}?tab=achievements`;
+  const response = await fetch(url, {
+    headers: {
+      "User-Agent": "midhun-profile-cards",
+      Accept: "text/html",
+    },
+  });
+  if (!response.ok) throw new Error(`Achievements page returned HTTP ${response.status}`);
+  const html = await response.text();
+  if (!html.includes("profiles_achievements")) {
+    throw new Error("Response was not the public achievements tab.");
+  }
+
+  const achievements = [];
+  const seen = new Set();
+  const pattern = /js-achievement-card-details[^>]*data-achievement-slug="([^"]+)"/g;
+  for (const match of html.matchAll(pattern)) {
+    const slug = match[1];
+    if (seen.has(slug)) continue;
+    const window = html.slice(match.index, match.index + 2200);
+    if (/achievement-state-locked|aria-label="Locked"|Not yet earned/i.test(window)) continue;
+    seen.add(slug);
+    const alt = window.match(/alt="Achievement: ([^"]+)"/);
+    const summary = window.match(/data-achievement-slug="[^"]+"\s*>\s*([^<]+)/);
+    const name = decodeHtml((alt?.[1] || summary?.[1] || slug).replace(/\sx\d+\s*$/, "")).trim();
+    const tier = window.match(/achievement-tier-label[^>]*>\s*(x\d+)\s*</)?.[1] || null;
+    achievements.push({ slug, name, tier });
+  }
+
+  const highlights = [];
+  const highlightList = html.split(/<h2[^>]*>\s*Highlights\s*<\/h2>/i)[1]?.split(/<\/ul>/i)[0];
+  if (highlightList) {
+    for (const item of highlightList.matchAll(/<li\b[\s\S]*?<\/li>/g)) {
+      const text = decodeHtml(item[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).trim();
+      if (text) highlights.push(text);
+    }
+  }
+  return { achievements, highlights };
+}
+
 async function main() {
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
@@ -118,7 +168,33 @@ async function main() {
         count: day.contributionCount,
       })),
     ),
+    achievements: [],
+    highlights: [],
+    achievementsUnavailable: false,
   };
+
+  try {
+    const scraped = await scrapeAchievements(login);
+    payload.achievements = scraped.achievements;
+    payload.highlights = scraped.highlights;
+    const earned = scraped.achievements.map((item) => (item.tier ? `${item.name} ${item.tier}` : item.name));
+    console.log(`Achievements: ${earned.join(", ") || "(none earned)"}.`);
+    if (scraped.highlights.length) console.log(`Highlights: ${scraped.highlights.join(", ")}.`);
+  } catch (error) {
+    payload.achievementsUnavailable = true;
+    console.warn(`Achievements scrape failed (${error.message}). Keeping the last achievements card.`);
+    try {
+      const previous = JSON.parse(await readFile(OUT_PATH, "utf8"));
+      if (Array.isArray(previous.achievements)) {
+        payload.achievements = previous.achievements;
+        payload.highlights = Array.isArray(previous.highlights) ? previous.highlights : [];
+        payload.achievementsUnavailable = false;
+        console.warn("Reused the achievements from the last successful local fetch.");
+      }
+    } catch {
+      // No earlier fetch on disk. Render leaves the committed SVG untouched.
+    }
+  }
 
   await mkdir(path.dirname(OUT_PATH), { recursive: true });
   const temporary = `${OUT_PATH}.tmp`;

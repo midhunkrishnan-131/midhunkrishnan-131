@@ -810,6 +810,89 @@ function footerCard(theme) {
   });
 }
 
+const ACHIEVEMENT_ICONS = {
+  "pull-shark": ["000000400000", "000004440000", "000044444400", "440444444440", "044404444444", "004444440000", "000044000000", "000004000000"],
+  "pair-extraordinaire": ["040000040", "444000444", "040030040", "044333440", "004000400", "004000400", "044000440"],
+  yolo: ["0004000", "0044400", "0442440", "4444444", "0442440", "0044400", "0004000", "0000000", "0004000"],
+  quickdraw: ["0004440", "0004400", "0044400", "0444000", "4440000", "0440000", "0040000"],
+  "developer-program": ["0303030", "3444443", "0422240", "3424243", "0422240", "3444443", "0303030"],
+};
+
+function letterIcon(name) {
+  const letter = (name.match(/[A-Za-z]/) || ["A"])[0].toUpperCase();
+  const rows = GLYPH[letter];
+  if (!rows) return ["444", "404", "444"];
+  return rows.map((bits) => [...bits].map((bit) => (bit === "1" ? "4" : "1")).join(""));
+}
+
+function drawGlyph(card, rows, originX, originY, cell, gap, theme, delay) {
+  rows.forEach((row, y) => {
+    [...row].forEach((symbol, x) => {
+      const level = Number(symbol) || 0;
+      const px = originX + x * (cell + gap);
+      const py = originY + y * (cell + gap);
+      if (level <= 0) card.raw(square(px, py, cell, shade(theme, 0)));
+      else card.raw(popSquare(px, py, cell, shade(theme, 0), shade(theme, level), delay + (y * row.length + x) * 0.01));
+    });
+  });
+}
+
+function achievementsCard(data, theme) {
+  const card = new Card(theme, 12);
+  const items = data.achievements || [];
+  const highlights = data.highlights || [];
+  const width = 1280;
+  const columns = Math.min(4, Math.max(items.length, 1));
+  const gap = 16;
+  const side = 32;
+  const tileW = Math.floor((width - side * 2 - gap * (columns - 1)) / columns);
+  const tileH = 196;
+  const rows = Math.max(1, Math.ceil(items.length / 4));
+  const originY = 64;
+  const highlightH = highlights.length ? 24 + highlights.length * 36 : 0;
+  const height = originY + rows * tileH + Math.max(0, rows - 1) * gap + highlightH + 32;
+  label(card, side, 38, "achievements", `${items.length} earned`);
+
+  items.forEach((item, index) => {
+    const column = index % 4;
+    const row = Math.floor(index / 4);
+    const x = side + column * (tileW + gap);
+    const y = originY + row * (tileH + gap);
+    const delay = index * 0.16;
+    const glyph = ACHIEVEMENT_ICONS[item.slug] || letterIcon(item.name);
+    const glyphW = Math.max(...glyph.map((line) => line.length));
+    const cell = 8;
+    const iconGap = 2;
+    const pixelW = glyphW * cell + (glyphW - 1) * iconGap;
+    const ix = x + (tileW - pixelW) / 2;
+    const iy = y + 16;
+    card.raw(`<g class="flip" style="animation-delay:${num(delay)}s">`);
+    card.raw(`<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="${theme.tile}" stroke="${theme.border}" stroke-width="1.5"/>`);
+    drawGlyph(card, glyph, ix, iy, cell, iconGap, theme, delay);
+    const nameY = item.tier ? y + tileH - 40 : y + tileH - 24;
+    card.text(item.name, x + tileW / 2, nameY, 15, theme.text, 700, "middle");
+    if (item.tier) card.text(item.tier, x + tileW / 2, y + tileH - 18, 14, shade(theme, 4), 700, "middle");
+    card.raw("</g>");
+  });
+
+  highlights.forEach((highlight, index) => {
+    const y = originY + rows * tileH + Math.max(0, rows - 1) * gap + 28 + index * 36;
+    const glyph = ACHIEVEMENT_ICONS["developer-program"];
+    drawGlyph(card, glyph, side, y - 16, 4, 1, theme, 0.7 + index * 0.12);
+    card.text("highlight", side + 46, y, 13, shade(theme, 4), 700, "start", `fade" style="animation-delay:${num(0.7 + index * 0.12)}s`);
+    card.text(highlight, side + 46 + measure("highlight ", 13), y, 16, theme.text, 400, "start", `fade" style="animation-delay:${num(0.75 + index * 0.12)}s`);
+  });
+
+  const earned = items.map((item) => (item.tier ? `${item.name} ${item.tier}` : item.name)).join(", ");
+  const highlightText = highlights.length ? ` Highlight: ${highlights.join(", ")}.` : "";
+  return card.finalize({
+    width,
+    height,
+    title: "GitHub achievements",
+    desc: `Earned GitHub achievements: ${earned || "none"}.${highlightText}`,
+  });
+}
+
 function picture(srcDark, srcLight, width, alt) {
   return `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="${srcDark}" />
@@ -843,6 +926,7 @@ ${pair("stats", "languages")}
 
 ${card("streak", "100%")}
 
+${alts.achievements ? `${card("achievements", "100%")}\n\n` : ""}
 ${card("projects", "100%")}
 
 <p align="center">
@@ -865,7 +949,7 @@ ${card("footer", "100%")}
 `;
 }
 
-function preview(config) {
+function preview(config, showAchievements) {
   const dark = [];
   const light = [];
   const push = (name, width) => {
@@ -878,6 +962,7 @@ function preview(config) {
   dark.push(`<div class="row">${["stats", "languages"].map((name) => `<img src="cards/${name}-dark.svg" alt="">`).join("")}</div>`);
   light.push(`<div class="row">${["stats", "languages"].map((name) => `<img src="cards/${name}-light.svg" alt="">`).join("")}</div>`);
   push("streak", "100%");
+  if (showAchievements) push("achievements", "100%");
   push("projects", "100%");
   dark.push(`<div class="row">${[1, 2, 3, 4].map((n) => `<img src="cards/project-${n}-dark.svg" alt="">`).join("")}</div>`);
   light.push(`<div class="row">${[1, 2, 3, 4].map((n) => `<img src="cards/project-${n}-light.svg" alt="">`).join("")}</div>`);
@@ -963,6 +1048,7 @@ async function main() {
   await mkdir(CARD_DIR, { recursive: true });
   const alts = {};
   const jobs = [];
+  const renderAchievements = !data.sample && !data.achievementsUnavailable && ((data.achievements || []).length > 0 || (data.highlights || []).length > 0);
 
   for (const [themeName, theme] of Object.entries(THEMES)) {
     const specs = [
@@ -972,6 +1058,7 @@ async function main() {
       ["stats", statsCard(config, data, theme)],
       ["languages", languagesCard(data, theme)],
       ["streak", streakCard(config, data, theme)],
+      ...(renderAchievements ? [["achievements", achievementsCard(data, theme)]] : []),
       ["projects", projectsHeading(config, theme)],
       ...config.projects.map((project, index) => [`project-${index + 1}`, projectCard(project, theme, index)]),
       ...config.links.map((link, index) => [`link-${index + 1}`, linkCard(link, theme)]),
@@ -988,9 +1075,21 @@ async function main() {
     }
   }
   await Promise.all(jobs);
+  if (data.achievementsUnavailable) {
+    try {
+      const existing = await readFile(path.join(CARD_DIR, "achievements-dark.svg"), "utf8");
+      const match = existing.match(/<desc id="desc">([\s\S]*?)<\/desc>/);
+      if (match) {
+        alts.achievements = match[1].replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"');
+      }
+      console.log("Achievements page was unavailable. Kept the last achievements card.");
+    } catch {
+      console.log("Achievements page was unavailable, and there is no card to keep.");
+    }
+  }
   if (Object.keys(alts).length === 0) throw new Error("Cards did not produce alt text.");
   await writeFile(path.join(ROOT, "README.md"), readme(config, alts));
-  await writeFile(path.join(ROOT, "profile/preview.html"), preview(config));
+  await writeFile(path.join(ROOT, "profile/preview.html"), preview(config, Boolean(alts.achievements)));
   const summary = streaks(data.weeks);
   console.log(
     `${data.sample ? "Sample" : "Live"} cards: ${data.commits} commits, ${data.pullRequests} PRs, ${data.issues} issues, ${data.stars} stars, ${data.repos} repos, ${summary.total} contributions, current streak ${summary.current.length}, longest ${summary.longest.length}.`,
