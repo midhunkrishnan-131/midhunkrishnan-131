@@ -52,7 +52,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg" />
-  <img src="profile/cards/projects-dark.svg" width="100%" alt="Four repositories: MYX AI, CodeDoctor AI, LUMO, and DevAssist." />
+  <img src="profile/cards/projects-dark.svg" width="100%" alt="Four repositories: MYX AI, CodeDoctor AI, LUMO, and the 3D portfolio." />
 </picture>
 
 <p align="center">
@@ -80,11 +80,11 @@
   <img src="profile/cards/project-3-dark.svg" width="49%" alt="LUMO (lumo-search/lumo-search-platform). Privacy-first search. FastAPI and Qdrant on the backend, with Gemini, Grok, and Ollama. Main language: Python. Tags: FastAPI, Qdrant, RAG." />
 </picture>
 </a>
-<a href="https://github.com/midhunkrishnan-131/midhun-krishnan-3d-portfolio">
+<a href="https://github.com/midhunkrishnan-131/LLM-cli-client">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg" />
-  <img src="profile/cards/project-4-dark.svg" width="49%" alt="3D Portfolio (midhunkrishnan-131/midhun-krishnan-3d-portfolio). Long-scrolling 3D chapters in Next.js and React Three Fiber. Main language: TypeScript. Tags: Next.js, Three.js, GSAP." />
+  <img src="profile/cards/project-4-dark.svg" width="49%" alt="DevAssist (midhunkrishnan-131/LLM-cli-client). CLI LLM client with streaming and latency metrics, token and cost accounting, retry and backoff, and a validated tool-calling loop. Main language: Python. Tags: OpenAI SDK, Pydantic, pytest." />
 </picture>
 </a>
 </p>
