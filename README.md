@@ -52,7 +52,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg" />
-  <img src="profile/cards/projects-dark.svg" width="100%" alt="Four repositories: MYX AI, CodeDoctor AI, LUMO, and the 3D portfolio." />
+  <img src="profile/cards/projects-dark.svg" width="100%" alt="Four repositories: MYX AI, CodeDoctor AI, LUMO, and DevAssist." />
 </picture>
 
 <p align="center">

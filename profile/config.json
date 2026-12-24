@@ -67,12 +67,12 @@
       "tags": ["FastAPI", "Qdrant", "RAG"]
     },
     {
-      "name": "3D Portfolio",
-      "repo": "midhunkrishnan-131/midhun-krishnan-3d-portfolio",
-      "url": "https://github.com/midhunkrishnan-131/midhun-krishnan-3d-portfolio",
-      "description": "Long-scrolling 3D chapters in Next.js and React Three Fiber.",
-      "language": "TypeScript",
-      "tags": ["Next.js", "Three.js", "GSAP"]
+      "name": "DevAssist",
+      "repo": "midhunkrishnan-131/LLM-cli-client",
+      "url": "https://github.com/midhunkrishnan-131/LLM-cli-client",
+      "description": "CLI LLM client with streaming and latency metrics, token and cost accounting, retry and backoff, and a validated tool-calling loop.",
+      "language": "Python",
+      "tags": ["OpenAI SDK", "Pydantic", "pytest"]
     }
   ],
   "links": [
