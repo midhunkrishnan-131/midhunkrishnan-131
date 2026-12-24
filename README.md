@@ -37,6 +37,12 @@
 </p>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/midhunkrishnan-131/midhunkrishnan-131/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/midhunkrishnan-131/midhunkrishnan-131/output/github-contribution-grid-snake.svg" />
+  <img src="https://raw.githubusercontent.com/midhunkrishnan-131/midhunkrishnan-131/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution snake: a snake drawn through this account's public contribution grid, refreshed daily." />
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
   <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 143 contributions in the past year. Current streak: 15 days, Dec 9 - Dec 23, 2026. Longest streak: 15 days, Dec 9 - Dec 23, 2026. The longest streak lights up one day at a time." />
