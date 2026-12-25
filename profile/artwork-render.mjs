@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const escape = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cream = '#f3e8c7', dark = '#104c49', ink = '#152d2c';
@@ -86,20 +87,20 @@ const achievementsAlt='Pair Extraordinaire, Pull Shark x2, YOLO, Quickdraw.';
 
 function markup(prefix, stats, langs, html=false){
   const img=(src,alt,width='100%')=>'<img src="'+prefix+src+'" width="'+width+'" alt="'+escape(alt)+'" />';
-  const linked=(item,w)=>'<a href="'+item[1]+'">'+img('artwork/'+item[0]+'.webp',item[2],w)+'</a>';
+  const linked=(item,w)=>'<a href="'+item[1]+'">'+img('artwork/'+item[0]+'.gif',item[2],w)+'</a>';
   const row=(items,w)=>'<p align="center">\n  '+items.map(it=>linked(it,w)).join('\n  ')+'\n</p>';
   const p=(src,alt)=>'<p align="center">\n  '+img(src,alt)+'\n</p>';
   const heading=t=>html?'<h2>'+escape(t)+'</h2>':'## '+t;
   const para=t=>html?'<p>'+escape(t)+'</p>':t;
   return [
-    p('artwork/hero.webp',heroAlt),
+    p('artwork/hero.gif',heroAlt),
     heading("Hi, I'm Midhun"),para(about1),para(about2),
-    heading('My path'),p('artwork/journey.webp',pathAlt),
-    heading('What I build with'),p('artwork/stack.webp',stackAlt),
+    heading('My path'),p('artwork/journey.gif',pathAlt),
+    heading('What I build with'),p('artwork/stack.gif',stackAlt),
     heading('Projects'),row(projects.slice(0,2),'49%'),row(projects.slice(2,4),'49%'),row(projects.slice(4),'100%'),
-    heading('My GitHub in 3D'),p('cards/artwork-stats.svg',stats.desc),
-    heading('Languages'),p('cards/artwork-languages.svg',langs.desc),
-    heading('Achievements'),p('artwork/achievements.webp',achievementsAlt),
+    heading('My GitHub in 3D'),p('cards/artwork-stats.gif',stats.desc),
+    heading('Languages'),p('cards/artwork-languages.gif',langs.desc),
+    heading('Achievements'),p('artwork/achievements.gif',achievementsAlt),
     heading('Say hello'),row(links,'32%')
   ].join('\n\n')+'\n';
 }
@@ -107,6 +108,7 @@ function markup(prefix, stats, langs, html=false){
 export async function renderArtwork(data, streak, shares, root) {
   const stats=statsSvg(data,streak), langs=languageSvg(shares);
   await mkdir(path.join(root,'profile/cards'),{recursive:true});
+  execFileSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), [path.join(root,'profile/animated_charts.py'),path.join(root,'profile/cards')], {input: JSON.stringify({data, streak, shares}), stdio: ['pipe','inherit','inherit']});
   await Promise.all([
     writeFile(path.join(root,'profile/cards/artwork-stats.svg'),stats.markup),
     writeFile(path.join(root,'profile/cards/artwork-languages.svg'),langs.markup),
@@ -114,3 +116,4 @@ export async function renderArtwork(data, streak, shares, root) {
     writeFile(path.join(root,'profile/preview.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midhun Krishnan · Profile preview</title><style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.55 Arial,sans-serif}main{max-width:900px;margin:24px auto;padding:0 20px}h2{font-size:24px;margin:22px 0 12px}img{vertical-align:middle;height:auto}p{margin:10px 0}a{text-decoration:none}</style></head><body><main>'+markup('',stats,langs,true)+'</main></body></html>\n')
   ]);
 }
+
