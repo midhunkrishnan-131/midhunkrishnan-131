@@ -86,13 +86,14 @@ const stackAlt='Python, FastAPI, TypeScript, JavaScript, React, Node.js, Express
 const achievementsAlt='Pair Extraordinaire, Pull Shark x2, YOLO, Quickdraw.';
 
 function markup(prefix, stats, langs, html=false){
-  const img=(src,alt,width='100%')=>{
-    const hd=src.replace(/\.gif$/, '-hd.webp');
-    return '<picture><source type="image/webp" srcset="'+prefix+hd+'" /><img src="'+prefix+src+'" width="'+width+'" alt="'+escape(alt)+'" /></picture>';
+  const img=(src,alt,width='680')=>{
+    const hd=src.replace(/\.gif$/, '-60fps.webp');
+    const mobile = /^(artwork\/(hero|journey|stack|achievements|devassist)|cards\/artwork-(stats|languages))\.gif$/.test(src) ? '<source media="(max-width: 600px)" type="image/webp" srcset="'+prefix+src.replace(/\.gif$/, '-mobile-60fps.webp')+'" />' : '';
+    return '<picture>'+mobile+'<source type="image/webp" srcset="'+prefix+hd+'" /><img src="'+prefix+hd+'" width="'+width+'" alt="'+escape(alt)+'" /></picture>';
   };
   const linked=(item,w)=>'<a href="'+item[1]+'">'+img('artwork/'+item[0]+'.gif',item[2],w)+'</a>';
   const row=(items,w)=>'<p align="center">\n  '+items.map(it=>linked(it,w)).join('\n  ')+'\n</p>';
-  const p=(src,alt)=>'<p align="center">\n  '+img(src,alt)+'\n</p>';
+  const p=(src,alt,w='680')=>'<p align="center">\n  '+img(src,alt,w)+'\n</p>';
   const heading=t=>html?'<h2>'+escape(t)+'</h2>':'## '+t;
   const para=t=>html?'<p>'+escape(t)+'</p>':t;
   return [
@@ -100,11 +101,11 @@ function markup(prefix, stats, langs, html=false){
     heading("Hi, I'm Midhun"),para(about1),para(about2),
     heading('My path'),p('artwork/journey.gif',pathAlt),
     heading('What I build with'),p('artwork/stack.gif',stackAlt),
-    heading('Projects'),row(projects.slice(0,2),'49%'),row(projects.slice(2,4),'49%'),row(projects.slice(4),'100%'),
+    heading('Projects'),row(projects.slice(0,2),'300'),row(projects.slice(2,4),'300'),row(projects.slice(4),'620'),
     heading('My GitHub in 3D'),p('cards/artwork-stats.gif',stats.desc),
     heading('Languages'),p('cards/artwork-languages.gif',langs.desc),
-    heading('Achievements'),p('artwork/achievements.gif',achievementsAlt),
-    heading('Say hello'),row(links,'32%')
+    heading('Achievements'),p('artwork/achievements.gif',achievementsAlt,'620'),
+    heading('Say hello'),row(links,'170')
   ].join('\n\n')+'\n';
 }
 
@@ -116,8 +117,9 @@ export async function renderArtwork(data, streak, shares, root) {
     writeFile(path.join(root,'profile/cards/artwork-stats.svg'),stats.markup),
     writeFile(path.join(root,'profile/cards/artwork-languages.svg'),langs.markup),
     writeFile(path.join(root,'README.md'),'<!-- Profile artwork and live figures are rendered by profile/artwork-render.mjs. -->\n\n'+markup('profile/',stats,langs)),
-    writeFile(path.join(root,'profile/preview.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midhun Krishnan · Profile preview</title><style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.55 Arial,sans-serif}main{max-width:900px;margin:24px auto;padding:0 20px}h2{font-size:24px;margin:22px 0 12px}img{vertical-align:middle;height:auto}p{margin:10px 0}a{text-decoration:none}</style></head><body><main>'+markup('',stats,langs,true)+'</main></body></html>\n')
+    writeFile(path.join(root,'profile/preview.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midhun Krishnan · Profile preview</title><style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.55 Arial,sans-serif}main{max-width:720px;margin:24px auto;padding:0 20px}h2{font-size:24px;margin:22px 0 12px}img{vertical-align:middle;height:auto;max-width:100%}p{margin:10px 0}a{text-decoration:none}</style></head><body><main>'+markup('',stats,langs,true)+'</main></body></html>\n')
   ]);
 }
+
 
 

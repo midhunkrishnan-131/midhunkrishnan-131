@@ -11,7 +11,10 @@ root=out.parent.parent
 cream="#f3e8c7"; dark="#104c49"; ink="#152d2c"
 colors=["#309c87","#f5b52b","#f36b44","#1b5b58","#fff7db","#e5a264","#50c7b1"]
 
+S=1.5
+
 def font(n,bold=True):
+    n=round(n*S)
     paths=[
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-"+("Bold" if bold else "ExtraLight")+".ttf",
         str(root/"profile/fonts"/("JetBrainsMono-Bold.ttf" if bold else "JetBrainsMono-Regular.ttf")),
@@ -40,8 +43,22 @@ def eased(t):
     t=max(0,min(1,t))
     return 1-(1-t)**3
 
+class ScaledDraw:
+    def __init__(self, im): self.d=ImageDraw.Draw(im)
+    def xy(self, a):
+        if a and isinstance(a[0], (list,tuple)): return [self.xy(x) for x in a]
+        return tuple(round(x*S) for x in a)
+    def polygon(self,xy,**kw): self.d.polygon(self.xy(xy),**kw)
+    def ellipse(self,xy,**kw): self.d.ellipse(self.xy(xy),**kw)
+    def line(self,xy,**kw):
+        if 'width' in kw:kw['width']=max(1,round(kw['width']*S))
+        self.d.line(self.xy(xy),**kw)
+    def text(self,xy,*a,**kw): self.d.text(self.xy(xy),*a,**kw)
+
+def canvas(w,h,bg): return Image.new('RGB',(round(w*S),round(h*S)),bg)
+
 def stats_frame(t):
-    im=Image.new("RGB",(900,520),dark); d=ImageDraw.Draw(im)
+    im=canvas(900,520,dark); d=ScaledDraw(im)
     weekly=data["weeks"][-16:]
     total=sum(int(day.get("count",0)) for week in data["weeks"] for day in week)
     vals=[total,data["commits"],data["pullRequests"],streak]
@@ -74,7 +91,7 @@ def stats_frame(t):
     return im
 
 def language_frame(t):
-    im=Image.new("RGB",(900,492),cream);d=ImageDraw.Draw(im)
+    im=canvas(900,492,cream);d=ScaledDraw(im)
     rows=[(r["name"],r["squares"]) for r in shares[:6]]
     if len(shares)>6:rows=[(r["name"],r["squares"]) for r in shares[:5]]+[("Other",sum(r["squares"] for r in shares[5:]))]
     mx=max([n for _,n in rows]+[1]); sp=850/max(1,len(rows))
@@ -93,15 +110,46 @@ def language_frame(t):
         d.text((x,433),name,font=font(size),fill=ink,anchor="ma")
     return im
 
-def render(fn,path):
-    # An accurate cover frame, then a smooth 20 fps collapse/build cycle.
+def stats_mobile_frame(t):
+    source=stats_frame(t)
+    im=canvas(720,640,dark);d=ScaledDraw(im)
+    vals=[sum(int(x.get("count",0)) for w in data["weeks"] for x in w),data["commits"],data["pullRequests"],streak]
+    for i,(v,cap,col) in enumerate(zip(vals,["contributions","commits","pull requests","day streak"],["#fff5d6","#f6b830","#71d6bb","#ff875f"])):
+        x=30+(i%2)*350;y=15+(i//2)*125
+        d.text((x,y),str(v),font=font(53),fill=col)
+        d.text((x,y+64),cap,font=font(29),fill="#f6edd4")
+    cut=source.crop((round(0*S),round(119*S),round(900*S),round(520*S)))
+    cut=cut.resize((round(720*S),round(360*S)),PILImage.Resampling.LANCZOS)
+    im.paste(cut,(0,round(260*S)))
+    return im
+def language_mobile_frame(t):
+    rows=[(r["name"],r["squares"]) for r in shares[:6]]
+    if len(shares)>6:rows=[(r["name"],r["squares"]) for r in shares[:5]]+[("Other",sum(r["squares"] for r in shares[5:]))]
+    im=canvas(720,900,cream);d=ScaledDraw(im);mx=max([n for _,n in rows]+[1])
+    for i,(name,n) in enumerate(rows):
+        x=180+(i%2)*360;y=190+(i//2)*290
+        c=colors[i%len(colors)]
+        d.ellipse((x-66,y-13,x+66,y+17),fill="#243a36")
+        d.ellipse((x-60,y-17,x+60,y+10),fill="#52665a")
+        h=max(25,145*n/mx)*max(.055,eased((t-i*.075)/.62))
+        project=lambda u,v,z:(x-43+u*86+v*19,y-13-u*8+v*18-z)
+        prism(d,project,0,0,h,c,1,1)
+        d.text((x,y+30),f"{n}%",font=font(32),fill=ink,anchor="ma")
+        d.text((x,y+72),"Jupyter" if name=="Jupyter Notebook" else name,font=font(26),fill=ink,anchor="ma")
+    return im
+
+def render(fn,path, fallback=True):
+    # An accurate cover frame, then a smooth 60 fps collapse/build cycle.
     # Keep full-color, native-size WebP as the primary visual and a GIF fallback.
-    stages=[1.0]+[max(0.0,1-i/12) for i in range(1,13)]+[i/24 for i in range(1,25)]
+    stages=[1.0]+[max(0.0,1-i/36) for i in range(1,37)]+[i/72 for i in range(1,73)]
     ims=[fn(t) for t in stages]
-    delays=[900]+[50]*(len(ims)-2)+[1100]
-    hd=path.with_name(path.stem+"-hd.webp")
+    delays=[900]+([17,17,16]*36)[:len(ims)-2]+[1100]
+    hd=path.with_name(path.stem+"-60fps.webp")
     ims[0].save(hd,format="WEBP",save_all=True,append_images=ims[1:],duration=delays,loop=0,quality=94,method=4,minimize_size=True)
+    if not fallback: return
     # The fallback remains genuinely animated on clients without WebP.
+    ims=ims[::3]
+    delays=[900]+[50]*(len(ims)-2)+[1100]
     small=[im.resize((800,round(im.height*800/im.width)),PILImage.Resampling.LANCZOS) for im in ims]
     pal=Image.new("RGB",(240*4,140*((len(small)+3)//4)))
     for i,im in enumerate(small):
@@ -112,4 +160,7 @@ def render(fn,path):
 
 render(stats_frame,out/"artwork-stats.gif")
 render(language_frame,out/"artwork-languages.gif")
+render(stats_mobile_frame,out/"artwork-stats-mobile.gif",False)
+render(language_mobile_frame,out/"artwork-languages-mobile.gif",False)
+
 
