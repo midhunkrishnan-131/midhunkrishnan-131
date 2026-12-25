@@ -28,7 +28,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
-  <img src="profile/cards/stats-dark.svg" width="49%" alt="Midhun Krishnan: 67 commits, 40 PRs, 1 issues, 9 stars, 41 repos. Commit contributions are the past year. Pull requests, issues, stars, and repositories are public all-time counts. The account was created in July 2026, so the past year covers every commit contribution GitHub attributes." />
+  <img src="profile/cards/stats-dark.svg" width="49%" alt="Midhun Krishnan: 71 commits, 42 PRs, 1 issues, 9 stars, 41 repos. Commit contributions are the past year. Pull requests, issues, stars, and repositories are public all-time counts. The account was created in July 2026, so the past year covers every commit contribution GitHub attributes." />
 </picture> <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
@@ -39,7 +39,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
-  <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 158 contributions in the past year. Current streak: 16 days, Dec 9 - Dec 24, 2026. Longest streak: 16 days, Dec 9 - Dec 24, 2026. The longest streak lights up one day at a time." />
+  <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 164 contributions in the past year. Current streak: 17 days, Dec 9 - Dec 25, 2026. Longest streak: 17 days, Dec 9 - Dec 25, 2026. The longest streak lights up one day at a time." />
 </picture>
 
 <picture>
