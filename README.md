@@ -41,7 +41,7 @@ I started in IT support and taught myself Python. After hours I write transforme
 ## My GitHub in 3D
 
 <p align="center">
-  <picture><source type="image/webp" srcset="profile/cards/artwork-stats-hd.webp" /><img src="profile/cards/artwork-stats.gif" width="100%" alt="166 contributions, 73 commits, 42 pull requests, 17 day streak. 3D graph of the last 16 weeks." /></picture>
+  <picture><source type="image/webp" srcset="profile/cards/artwork-stats-hd.webp" /><img src="profile/cards/artwork-stats.gif" width="100%" alt="167 contributions, 74 commits, 42 pull requests, 17 day streak. 3D graph of the last 16 weeks." /></picture>
 </p>
 
 ## Languages
