@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { renderArtwork } from "./artwork-render.mjs";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import * as simpleIcons from "simple-icons";
@@ -1158,8 +1159,7 @@ async function main() {
     }
   }
   if (Object.keys(alts).length === 0) throw new Error("Cards did not produce alt text.");
-  await writeFile(path.join(ROOT, "README.md"), readme(config, alts));
-  await writeFile(path.join(ROOT, "profile/preview.html"), preview(config, Boolean(alts.achievements)));
+  await renderArtwork(data, streaks(data.weeks).current.length, languageShares(data.languages), ROOT);
   const summary = streaks(data.weeks);
   console.log(
     `${data.sample ? "Sample" : "Live"} cards: ${data.commits} commits, ${data.pullRequests} PRs, ${data.issues} issues, ${data.stars} stars, ${data.repos} repos, ${summary.total} contributions, current streak ${summary.current.length}, longest ${summary.longest.length}.`,
@@ -1170,3 +1170,4 @@ main().catch((error) => {
   console.error(error);
   process.exit(1);
 });
+

@@ -1,129 +1,65 @@
-<div align="center">
-
-<!--
-  Square profile cards. Edit profile/config.json, then push.
-  Numbers are fetched from the public GitHub API by profile/fetch.mjs.
-  The daily workflow uses the built-in GITHUB_TOKEN and commits nothing secret.
--->
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg" />
-  <img src="profile/cards/header-dark.svg" width="100%" alt="Midhun Krishnan, AI Systems Engineer in Thiruvananthapuram, Kerala. Python &amp; Generative AI · backend and AI apps. The square portrait is four transformer attention heads assembling themselves, and MIDHUN lights up out of a contribution grid." />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" />
-  <img src="profile/cards/about-dark.svg" width="100%" alt="A git log of Midhun Krishnan. Dec 2026: AI Systems Engineer at Reach Us Business Hub. Aug 2026: SEO and web development intern at PRCEPTION. 2026: Generative AI Developer program at BlackBox Learning. Nov 2024: IT support at ICICI Prudential, then self-taught Python" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg" />
-  <img src="profile/cards/stack-dark.svg" width="100%" alt="Tools Midhun Krishnan uses: Python, FastAPI, JavaScript, TypeScript, React, Node.js, Express, Vite, PostgreSQL, SQLite, Qdrant, Gemini, Groq, Ollama, Git." />
-</picture>
+<!-- Profile artwork and live figures are rendered by profile/artwork-render.mjs. -->
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
-  <img src="profile/cards/stats-dark.svg" width="49%" alt="Midhun Krishnan: 71 commits, 42 PRs, 1 issues, 9 stars, 41 repos. Commit contributions are the past year. Pull requests, issues, stars, and repositories are public all-time counts. The account was created in July 2026, so the past year covers every commit contribution GitHub attributes." />
-</picture> <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
-  <img src="profile/cards/languages-dark.svg" width="49%" alt="Share of code by bytes in public repositories: TypeScript 32% (1,693,664 bytes), Python 24% (1,308,178 bytes), JavaScript 19% (1,008,309 bytes), HTML 14% (745,706 bytes), Jupyter Notebook 6% (321,411 bytes), CSS 5% (284,524 bytes). Each square is one percent after largest-remainder rounding." />
-</picture>
+  <img src="profile/artwork/hero.webp" width="100%" alt="Midhun Krishnan, AI Systems Engineer. Animated 3D scene of a developer at a desk with a neural network and GPU." />
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
-  <img src="profile/cards/streak-dark.svg" width="100%" alt="Midhun Krishnan has 164 contributions in the past year. Current streak: 17 days, Dec 9 - Dec 25, 2026. Longest streak: 17 days, Dec 9 - Dec 25, 2026. The longest streak lights up one day at a time." />
-</picture>
+## Hi, I'm Midhun
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/achievements-light.svg" />
-  <img src="profile/cards/achievements-dark.svg" width="100%" alt="Earned GitHub achievements: Pair Extraordinaire, Pull Shark x2, YOLO, Quickdraw. Highlight: Developer Program Member." />
-</picture>
+I'm an AI Systems Engineer at Reach Us Business Hub in Thiruvananthapuram, Kerala. I build backends and AI apps: RAG, agents, calling bots and the plumbing behind them.
 
+I started in IT support and taught myself Python. After hours I write transformers and small language models from scratch, on one laptop with an 8 GB GPU.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg" />
-  <img src="profile/cards/projects-dark.svg" width="100%" alt="Four repositories: MYX AI, CodeDoctor AI, LUMO, and the 3D portfolio." />
-</picture>
+## My path
 
 <p align="center">
-<a href="https://github.com/midhunkrishnan-131/myx-ai-windows">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg" />
-  <img src="profile/cards/project-1-dark.svg" width="49%" alt="MYX AI (midhunkrishnan-131/myx-ai-windows). Authorized security checks for Windows, sites, and networks, plus a read-only agent and a Gemini/Groq analyst. Main language: TypeScript. Tags: FastAPI, Windows, Gemini." />
-</picture>
-</a>
-<a href="https://github.com/midhunkrishnan-131/CodeDoctor--AI">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg" />
-  <img src="profile/cards/project-2-dark.svg" width="49%" alt="CodeDoctor AI (midhunkrishnan-131/CodeDoctor--AI). In-browser Python workspace. Run a snippet, then Groq or Gemini explains it in full-fix or hint mode. Main language: HTML. Tags: Python, Monaco, Groq." />
-</picture>
-</a>
+  <img src="profile/artwork/journey.webp" width="100%" alt="Dec 2026: Reach Us Business Hub, AI Systems Engineer; Aug 2026: PRCEPTION, SEO and web development intern; 2026: BlackBox Learning, Generative AI Developer program; Nov 2024: ICICI Prudential, IT support, then self-taught Python." />
+</p>
+
+## What I build with
+
+<p align="center">
+  <img src="profile/artwork/stack.webp" width="100%" alt="Python, FastAPI, TypeScript, JavaScript, React, Node.js, Express, Vite, PostgreSQL, SQLite, Qdrant, Gemini, Groq, Ollama, Git." />
+</p>
+
+## Projects
+
+<p align="center">
+  <a href="https://github.com/midhunkrishnan-131/myx-ai-windows"><img src="profile/artwork/myx.webp" width="49%" alt="MYX AI: Security checks for sites and Windows PCs." /></a>
+  <a href="https://github.com/midhunkrishnan-131/calling_agent"><img src="profile/artwork/diya.webp" width="49%" alt="Diya: Answers calls from your own docs." /></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/lumo-search/lumo-search-platform">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg" />
-  <img src="profile/cards/project-3-dark.svg" width="49%" alt="LUMO (lumo-search/lumo-search-platform). Privacy-first search. FastAPI and Qdrant on the backend, with Gemini, Grok, and Ollama. Main language: Python. Tags: FastAPI, Qdrant, RAG." />
-</picture>
-</a>
-<a href="https://github.com/midhunkrishnan-131/LLM-cli-client">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg" />
-  <img src="profile/cards/project-4-dark.svg" width="49%" alt="DevAssist (midhunkrishnan-131/LLM-cli-client). CLI LLM client with streaming and latency metrics, token and cost accounting, retry and backoff, and a validated tool-calling loop. Main language: Python. Tags: OpenAI SDK, Pydantic, pytest." />
-</picture>
-</a>
+  <a href="https://github.com/lumo-search/lumo-search-platform"><img src="profile/artwork/lumo.webp" width="49%" alt="LUMO: Private search with cited AI answers." /></a>
+  <a href="https://github.com/midhunkrishnan-131/CodeDoctor--AI"><img src="profile/artwork/codedoctor.webp" width="49%" alt="CodeDoctor AI: Runs your code, explains the bug." /></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/midhunkrishnan-131">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg" />
-  <img src="profile/cards/link-1-dark.svg" width="23%" alt="GitHub: https://github.com/midhunkrishnan-131" />
-</picture>
-</a>
-<a href="https://www.linkedin.com/in/midhun-krishnan-342084436/">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg" />
-  <img src="profile/cards/link-2-dark.svg" width="23%" alt="LinkedIn: https://www.linkedin.com/in/midhun-krishnan-342084436/" />
-</picture>
-</a>
-<a href="https://midhunkrishnan-131.github.io/github-portfolio/">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg" />
-  <img src="profile/cards/link-3-dark.svg" width="23%" alt="Portfolio: https://midhunkrishnan-131.github.io/github-portfolio/" />
-</picture>
-</a>
-<a href="mailto:midhunmaddy84@gmail.com">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg" />
-  <img src="profile/cards/link-4-dark.svg" width="23%" alt="Email: mailto:midhunmaddy84@gmail.com" />
-</picture>
-</a>
+  <a href="https://github.com/midhunkrishnan-131/LLM-cli-client"><img src="profile/artwork/devassist.webp" width="100%" alt="DevAssist: Terminal AI assistant that counts every token and what it costs." /></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg" />
-  <img src="profile/cards/footer-dark.svg" width="100%" alt="git push origin main, a square progress bar, then Everything up-to-date." />
-</picture>
+## My GitHub in 3D
 
-</div>
+<p align="center">
+  <img src="profile/cards/artwork-stats.svg" width="100%" alt="164 contributions, 71 commits, 42 pull requests, 17 day streak. 3D graph of the last 16 weeks." />
+</p>
+
+## Languages
+
+<p align="center">
+  <img src="profile/cards/artwork-languages.svg" width="100%" alt="Languages by public repository code bytes: TypeScript 32%, Python 24%, JavaScript 19%, HTML 14%, Jupyter Notebook 6%, CSS 5%." />
+</p>
+
+## Achievements
+
+<p align="center">
+  <img src="profile/artwork/achievements.webp" width="100%" alt="Pair Extraordinaire, Pull Shark x2, YOLO, Quickdraw." />
+</p>
+
+## Say hello
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/midhun-krishnan-342084436/"><img src="profile/artwork/linkedin.webp" width="32%" alt="LinkedIn" /></a>
+  <a href="https://midhunkrishnan-131.github.io/github-portfolio/"><img src="profile/artwork/portfolio.webp" width="32%" alt="Portfolio" /></a>
+  <a href="mailto:midhunmaddy84@gmail.com"><img src="profile/artwork/email.webp" width="32%" alt="Email" /></a>
+</p>
