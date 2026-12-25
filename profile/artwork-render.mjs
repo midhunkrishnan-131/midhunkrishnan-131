@@ -86,7 +86,10 @@ const stackAlt='Python, FastAPI, TypeScript, JavaScript, React, Node.js, Express
 const achievementsAlt='Pair Extraordinaire, Pull Shark x2, YOLO, Quickdraw.';
 
 function markup(prefix, stats, langs, html=false){
-  const img=(src,alt,width='100%')=>'<img src="'+prefix+src+'" width="'+width+'" alt="'+escape(alt)+'" />';
+  const img=(src,alt,width='100%')=>{
+    const hd=src.replace(/\.gif$/, '-hd.webp');
+    return '<picture><source type="image/webp" srcset="'+prefix+hd+'" /><img src="'+prefix+src+'" width="'+width+'" alt="'+escape(alt)+'" /></picture>';
+  };
   const linked=(item,w)=>'<a href="'+item[1]+'">'+img('artwork/'+item[0]+'.gif',item[2],w)+'</a>';
   const row=(items,w)=>'<p align="center">\n  '+items.map(it=>linked(it,w)).join('\n  ')+'\n</p>';
   const p=(src,alt)=>'<p align="center">\n  '+img(src,alt)+'\n</p>';
@@ -116,4 +119,5 @@ export async function renderArtwork(data, streak, shares, root) {
     writeFile(path.join(root,'profile/preview.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midhun Krishnan · Profile preview</title><style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.55 Arial,sans-serif}main{max-width:900px;margin:24px auto;padding:0 20px}h2{font-size:24px;margin:22px 0 12px}img{vertical-align:middle;height:auto}p{margin:10px 0}a{text-decoration:none}</style></head><body><main>'+markup('',stats,langs,true)+'</main></body></html>\n')
   ]);
 }
+
 

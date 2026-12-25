@@ -94,19 +94,22 @@ def language_frame(t):
     return im
 
 def render(fn,path):
-    # Keep an accurate static summary first; lower and build the columns, then hold.
-    # Each loop remains readable even on a client that displays the first frame only.
-    stages=[1.0]+[max(0.0,1-i/7) for i in range(1,8)]+[i/13 for i in range(1,14)]
+    # An accurate cover frame, then a smooth 20 fps collapse/build cycle.
+    # Keep full-color, native-size WebP as the primary visual and a GIF fallback.
+    stages=[1.0]+[max(0.0,1-i/12) for i in range(1,13)]+[i/24 for i in range(1,25)]
     ims=[fn(t) for t in stages]
-    ims=[im.resize((720,round(im.height*720/im.width)),PILImage.Resampling.LANCZOS) for im in ims]
-    pal=Image.new("RGB",(240*4,140*((len(ims)+3)//4)))
-    for i,im in enumerate(ims):
+    delays=[900]+[50]*(len(ims)-2)+[1100]
+    hd=path.with_name(path.stem+"-hd.webp")
+    ims[0].save(hd,format="WEBP",save_all=True,append_images=ims[1:],duration=delays,loop=0,quality=94,method=4,minimize_size=True)
+    # The fallback remains genuinely animated on clients without WebP.
+    small=[im.resize((800,round(im.height*800/im.width)),PILImage.Resampling.LANCZOS) for im in ims]
+    pal=Image.new("RGB",(240*4,140*((len(small)+3)//4)))
+    for i,im in enumerate(small):
         thumb=im.copy();thumb.thumbnail((240,140));pal.paste(thumb,((i%4)*240,(i//4)*140))
-    pal=pal.quantize(colors=128,method=Image.Quantize.MEDIANCUT)
-    frames=[im.quantize(palette=pal,dither=Image.Dither.NONE) for im in ims]
-    delays=[1050]+[85]*7+[95]*12+[1250]
-    assert len(delays)==len(frames)
+    pal=pal.quantize(colors=192,method=Image.Quantize.MEDIANCUT)
+    frames=[im.quantize(palette=pal,dither=Image.Dither.NONE) for im in small]
     frames[0].save(path,save_all=True,append_images=frames[1:],duration=delays,loop=0,optimize=True,disposal=1)
 
 render(stats_frame,out/"artwork-stats.gif")
 render(language_frame,out/"artwork-languages.gif")
+
