@@ -309,10 +309,16 @@ def achievements():
    ph=2*pi*t-i*.45;e.rotation_euler.z=.27*sin(ph);e.location.z=1.15+.13*sin(ph)
  return sc,animate
 
-def timeline():
+def timeline(with_connectors=True):
  sc,cam=setup(1280,520,'creambg',(0,-11,6),(0,0,1.05),11.4)
  gs=[]
- for i,x in enumerate([-4.1,-1.37,1.37,4.1]):
+ # Left to right: first job, training, internship, current engineering role.
+ for a,b in (zip([-4.1,-1.37,1.37],[-1.37,1.37,4.1]) if with_connectors else []):
+  # Rounded 3D progression arrow bridging the floating clay pedestals.
+  rod((a+.82,-.16,.29),(b-1.03,-.16,.29),.085,'deep',.015)
+  bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=.19,radius2=0,depth=.32,location=(b-.94,-.16,.29))
+  arrow=bpy.context.object;arrow.rotation_euler=(0,pi/2,0);setmat(arrow,'deep');smooth(arrow)
+ for i,x in enumerate([4.1,1.37,-1.37,-4.1]):
   pal=['gold','teal','coral','deep'][i];parts=[cyl((x,0,.19),.94,.34,pal,be=.13)]
   if i==0: # robot
    parts+=[box((x,0,1.19),(.80,.50,.76),'cream',.17),box((x,-.02,1.86),(.95,.68,.58),'cream',.16),box((x,-.38,1.86),(.76,.035,.38),'navy',.1),sphere((x-.20,-.41,1.86),(.09,.035,.09),'mint'),sphere((x+.20,-.41,1.86),(.09,.035,.09),'mint'),rod((x,0,2.18),(x,0,2.42),.043,'dark'),sphere((x,0,2.44),(.10,.10,.10),'coral')]
@@ -350,7 +356,7 @@ def links():
   for i,e in enumerate(groups):e.location.z=.37-.16*max(0,cos(ph-i*1.4))**8
  return sc,animate
 
-FUN={'hero':hero,'myx':myx,'diya':diya,'lumo':lumo,'codedoctor':codedoctor,'devassist':devassist,'stack':keyboard,'achievements':achievements,'journey':timeline,'links':links}
+FUN={'hero':hero,'myx':myx,'diya':diya,'lumo':lumo,'codedoctor':codedoctor,'devassist':devassist,'stack':keyboard,'achievements':achievements,'journey':timeline,'journey-mobile':lambda:timeline(False),'links':links}
 for name,fn in FUN.items():
  if ONLY and name not in ONLY:continue
  sc,animate=fn();folder=OUT/name;folder.mkdir(exist_ok=True)

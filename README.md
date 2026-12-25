@@ -13,7 +13,7 @@ I started in IT support and taught myself Python. After hours I write transforme
 ## My path
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" type="image/webp" srcset="profile/artwork/journey-mobile-60fps.webp" /><source type="image/webp" srcset="profile/artwork/journey-60fps.webp" /><img src="profile/artwork/journey-60fps.webp" width="680" alt="Dec 2026: Reach Us Business Hub, AI Systems Engineer; Aug 2026: PRCEPTION, SEO and web development intern; 2026: BlackBox Learning, Generative AI Developer program; Nov 2024: ICICI Prudential, IT support, then self-taught Python." /></picture>
+  <picture><source media="(max-width: 600px)" type="image/webp" srcset="profile/artwork/journey-connected-mobile-60fps.webp" /><source type="image/webp" srcset="profile/artwork/journey-connected-60fps.webp" /><img src="profile/artwork/journey-connected-60fps.webp" width="680" alt="Career path, start to now: Nov 2024: ICICI Prudential, IT support, then self-taught Python; 2026: BlackBox Learning, Generative AI Developer program; Aug 2026: PRCEPTION, SEO and web development intern; Dec 2026: Reach Us Business Hub, AI Systems Engineer." /></picture>
 </p>
 
 ## What I build with

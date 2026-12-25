@@ -81,14 +81,14 @@ const links=[
 const about1="I'm an AI Systems Engineer at Reach Us Business Hub in Thiruvananthapuram, Kerala. I build backends and AI apps: RAG, agents, calling bots and the plumbing behind them.";
 const about2="I started in IT support and taught myself Python. After hours I write transformers and small language models from scratch, on one laptop with an 8 GB GPU.";
 const heroAlt='Midhun Krishnan, AI Systems Engineer. Animated 3D scene of a developer at a desk with a neural network and GPU.';
-const pathAlt='Dec 2026: Reach Us Business Hub, AI Systems Engineer; Aug 2026: PRCEPTION, SEO and web development intern; 2026: BlackBox Learning, Generative AI Developer program; Nov 2024: ICICI Prudential, IT support, then self-taught Python.';
+const pathAlt='Career path, start to now: Nov 2024: ICICI Prudential, IT support, then self-taught Python; 2026: BlackBox Learning, Generative AI Developer program; Aug 2026: PRCEPTION, SEO and web development intern; Dec 2026: Reach Us Business Hub, AI Systems Engineer.';
 const stackAlt='Python, FastAPI, TypeScript, JavaScript, React, Node.js, Express, Vite, PostgreSQL, SQLite, Qdrant, Gemini, Groq, Ollama, Git.';
 const achievementsAlt='Pair Extraordinaire, Pull Shark x2, YOLO, Quickdraw.';
 
 function markup(prefix, stats, langs, html=false){
   const img=(src,alt,width='680')=>{
     const hd=src.replace(/\.gif$/, '-60fps.webp');
-    const mobile = /^(artwork\/(hero|journey|stack|achievements|devassist)|cards\/artwork-(stats|languages))\.gif$/.test(src) ? '<source media="(max-width: 600px)" type="image/webp" srcset="'+prefix+src.replace(/\.gif$/, '-mobile-60fps.webp')+'" />' : '';
+    const mobile = /^(artwork\/(hero|journey-connected|stack|achievements|devassist)|cards\/artwork-(stats|languages))\.gif$/.test(src) ? '<source media="(max-width: 600px)" type="image/webp" srcset="'+prefix+src.replace(/\.gif$/, '-mobile-60fps.webp')+'" />' : '';
     return '<picture>'+mobile+'<source type="image/webp" srcset="'+prefix+hd+'" /><img src="'+prefix+hd+'" width="'+width+'" alt="'+escape(alt)+'" /></picture>';
   };
   const linked=(item,w)=>'<a href="'+item[1]+'">'+img('artwork/'+item[0]+'.gif',item[2],w)+'</a>';
@@ -99,7 +99,7 @@ function markup(prefix, stats, langs, html=false){
   return [
     p('artwork/hero.gif',heroAlt),
     heading("Hi, I'm Midhun"),para(about1),para(about2),
-    heading('My path'),p('artwork/journey.gif',pathAlt),
+    heading('My path'),p('artwork/journey-connected.gif',pathAlt),
     heading('What I build with'),p('artwork/stack.gif',stackAlt),
     heading('Projects'),row(projects.slice(0,2),'300'),row(projects.slice(2,4),'300'),row(projects.slice(4),'620'),
     heading('My GitHub in 3D'),p('cards/artwork-stats.gif',stats.desc),

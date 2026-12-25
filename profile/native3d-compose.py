@@ -75,9 +75,9 @@ def achieves(im):
  im=J(im);out=paste_with_floor(im.crop((0,0,1280,368)),1280,460);d=ImageDraw.Draw(out)
  for x,n in zip([187,490,794,1098],['Pair Extraordinaire','Pull Shark x2','YOLO','Quickdraw']):center(d,x,395,n,29,'#152d2c',286)
  return out
-dates=['Dec 2026, now','Aug 2026','2026','Nov 2024']
-companies=[['Reach Us','Business Hub'],['PRCEPTION'],['BlackBox','Learning'],['ICICI','Prudential']]
-roles=[['AI Systems Engineer'],['SEO & web','development intern'],['Generative AI','Developer program'],['IT support, then','self-taught Python']]
+dates=['Nov 2024, start','2026','Aug 2026','Dec 2026, now']
+companies=[['ICICI','Prudential'],['BlackBox','Learning'],['PRCEPTION'],['Reach Us','Business Hub']]
+roles=[['IT support, then','self-taught Python'],['Generative AI','Developer program'],['SEO & web','development intern'],['AI Systems Engineer']]
 def journey(im,mobile=False):
  im=J(im);bg=bg_color(im)
  if not mobile:
@@ -87,16 +87,21 @@ def journey(im,mobile=False):
    for j,s in enumerate(companies[i]):center(d,x,439+j*31,s,33,'#1c312e',292)
    for j,s in enumerate(roles[i]):center(d,x,512+j*28,s,24,'#29423c',292,bold=False)
   return out
- out=Image.new('RGB',(900,930),bg);d=ImageDraw.Draw(out)
+ out=Image.new('RGB',(900,1010),bg);d=ImageDraw.Draw(out)
  for i in range(4):
-  x=(i%2)*450;y=(i//2)*465
+  x=[0,450,450,0][i];y=(i//2)*510
   # same native 3D scene isolated into compact mobile cards
-  cut=im.crop((i*320,50,(i+1)*320,437)).resize((350,390),Image.Resampling.LANCZOS)
+  cut=im.crop((i*320,50,(i+1)*320,437)).resize((350,340),Image.Resampling.LANCZOS)
   # clip neutral upper and lower whitespace to keep readable titles on small screens
-  cut=cut.crop((0,28,350,310));out.paste(cut,(x+50,y+10))
+  cut=cut.crop((0,20,350,305));out.paste(cut,(x+50,y+10))
   center(d,x+225,y+303,dates[i],25,'#a44230',425)
   for j,s in enumerate(companies[i]):center(d,x+225,y+337+j*35,s,36,'#1c312e',425)
   for j,s in enumerate(roles[i]):center(d,x+225,y+409+j*29,s,26,'#29423c',425,bold=False)
+ # Mobile pathway follows the cards in a continuous snake: right, down, left.
+ def arrow(a,b):
+  import math
+  x0,y0=a;x1,y1=b;dx=x1-x0;dy=y1-y0;l=math.hypot(dx,dy);u=(dx/l,dy/l);v=(-u[1],u[0]);d.line((x0,y0,x1-u[0]*12,y1-u[1]*12),fill='#175b54',width=12);d.line((x0,y0-2,x1-u[0]*12,y1-u[1]*12-2),fill='#328a7c',width=4);d.polygon([(x1,y1),(x1-u[0]*23+v[0]*13,y1-u[1]*23+v[1]*13),(x1-u[0]*23-v[0]*13,y1-u[1]*23-v[1]*13)],fill='#175b54')
+ arrow((410,155),(490,155));arrow((675,475),(675,507));arrow((490,665),(410,665))
  return out
 def stack_mobile(im):
  im=J(im);bg=bg_color(im);out=Image.new('RGB',(760,790),bg)
@@ -134,7 +139,7 @@ def compose(im,name):
  if name=='devassist-mobile':return devassist_mobile(im)
  return J(im)
 def frames_for(name):
- source=name.removesuffix('-mobile') if name.endswith('-mobile') else 'links' if name in ('linkedin','portfolio','email') else name
+ source='journey-mobile' if name=='journey-mobile' else name.removesuffix('-mobile') if name.endswith('-mobile') else 'links' if name in ('linkedin','portfolio','email') else name
  if MOD=='preview':return [R/source/'preview.png']
  return sorted(p for p in (R/source).glob('*.png') if p.name!='preview.png')
 def transform(p,name):
@@ -155,7 +160,7 @@ def encode(name):
  if len(frames)<90:raise RuntimeError(f'{name}: incomplete render {len(frames)} frames')
  # Timecodes alternate 17, 17, 16 ms, exactly sixty frames a second.
  durations=[17,17,16]*(len(frames)//3)+[17]*(len(frames)%3)
- path=O/(name+'-60fps.webp')
+ path=O/(name.replace('journey','journey-connected')+'-60fps.webp')
  frames[0].save(path,format='WEBP',save_all=True,append_images=frames[1:],duration=durations,loop=0,quality=90 if name.endswith('-mobile') else 92,method=4,minimize_size=True)
  im=Image.open(path)
  print(name,len(frames),'native rendered frames /',im.n_frames,'encoded',im.size,path.stat().st_size,flush=True)
