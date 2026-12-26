@@ -41,13 +41,13 @@ I started in IT support and taught myself Python. After hours I write transforme
 ## My GitHub in 3D
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" type="image/webp" srcset="profile/cards/artwork-stats-mobile-60fps.webp" /><source type="image/webp" srcset="profile/cards/artwork-stats-60fps.webp" /><img src="profile/cards/artwork-stats-60fps.webp" width="680" alt="167 contributions, 74 commits, 42 pull requests, 17 day streak. 3D graph of the last 16 weeks." /></picture>
+  <picture><source media="(max-width: 600px)" type="image/webp" srcset="profile/cards/artwork-stats-mobile-60fps.webp" /><source type="image/webp" srcset="profile/cards/artwork-stats-60fps.webp" /><img src="profile/cards/artwork-stats-60fps.webp" width="680" alt="169 contributions, 76 commits, 42 pull requests, 18 day streak. 3D graph of the last 16 weeks." /></picture>
 </p>
 
 ## Languages
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" type="image/webp" srcset="profile/cards/artwork-languages-mobile-60fps.webp" /><source type="image/webp" srcset="profile/cards/artwork-languages-60fps.webp" /><img src="profile/cards/artwork-languages-60fps.webp" width="680" alt="Languages by public repository code bytes: TypeScript 32%, Python 24%, JavaScript 19%, HTML 14%, Jupyter Notebook 6%, CSS 5%." /></picture>
+  <picture><source media="(max-width: 600px)" type="image/webp" srcset="profile/cards/artwork-languages-mobile-60fps.webp" /><source type="image/webp" srcset="profile/cards/artwork-languages-60fps.webp" /><img src="profile/cards/artwork-languages-60fps.webp" width="680" alt="Languages by public repository code bytes: TypeScript 31%, Python 25%, JavaScript 19%, HTML 14%, Jupyter Notebook 6%, CSS 5%." /></picture>
 </p>
 
 ## Achievements
